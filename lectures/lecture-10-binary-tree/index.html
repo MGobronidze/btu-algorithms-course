@@ -368,10 +368,7 @@ first_node.right = third_node</code></pre>
     print(node.data, end=' ')         # 3. root</code></pre>
     </div>
 
-    <div class="callout fix">
-      <span class="icon">🔍</span>
-      <p><strong>შესწორება ორიგინალ მასალასთან შედარებით:</strong> საწყისი კოდი წერდა <code>if node == None:</code> — მაშინ როცა იმავე ლექციის Inorder და Preorder ფუნქციები სწორად იყენებდნენ <code>is None</code>-ს. <code>== None</code> ხშირად „მუშაობს", რადგან უმეტეს კლასებს საკუთარი <code>__eq__</code> არ აქვთ განსაზღვრული — მაგრამ PEP 8 (Python-ის ოფიციალური სტილის სახელმძღვანელო) ცალსახად მოითხოვს <code>is None</code>-ს <code>None</code>-თან შედარებისას: ის ყოველთვის სწორია, მიუხედავად იმისა, აქვს თუ არა კლასს მორგებული <code>__eq__</code> (მაგ. NumPy მასივებს, სადაც <code>== None</code> მთლიანად სხვა რამეს აკეთებს). სამივე ფუნქცია ახლა თანმიმდევრულია.</p>
-    </div>
+
 
     <p style="font-size:14.5px;"><strong>ჩვენს მაგალითზე:</strong> ჯერ სრულად ვშემოივლით მარცხენა ქვეხეს (4, შემდეგ 5, შემდეგ 2), მერე მარჯვენას (6, შემდეგ 3), და ბოლოს — root-ს (1). შედეგი: <code>4, 5, 2, 6, 3, 1</code>.</p>
 
