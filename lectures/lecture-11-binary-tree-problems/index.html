@@ -135,6 +135,35 @@ details.exercise[open] summary::before{content:'–';}
 footer{ width:100%; display:flex; justify-content:center; align-items:center; justify-content:center; align-items:center; padding:40px 24px 60px; text-align:center; border-top:1px solid var(--line);}
 footer p{font-size:13px; margin:0;}
 .section-full{background:var(--bg-panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+
+/* ===== ნაბიჯ-ნაბიჯ ვიზუალიზატორები (call stack / იტერაციები) ===== */
+.rv{background:var(--bg-panel);border-radius:var(--radius);padding:22px;margin:26px 0}
+.rv-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:16px}
+.rv-ctl select,.rv-ctl input{background:var(--bg-panel-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-family:var(--mono);font-size:13px}
+.rv-ctl input{width:72px}
+.rv-ctl label{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.rv-cnt{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-left:6px}
+.rv-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+@media(max-width:760px){.rv-grid{grid-template-columns:1fr}}
+.rv svg{width:100%;height:auto;background:var(--code-bg);border-radius:12px;border:1px solid var(--line)}
+.rv .e{stroke:#3a4256;stroke-width:1.6}
+.rv .n{fill:var(--bg-panel-2);stroke:var(--line);stroke-width:1.6;transition:all .25s}
+.rv .n.st{stroke:var(--teal);fill:rgba(90,194,182,.14)}
+.rv .n.cur{stroke:var(--gold);fill:rgba(217,166,78,.28);stroke-width:2.8}
+.rv .t{font-family:var(--mono);font-size:13px;fill:var(--ink);text-anchor:middle}
+.rv .lb{font-family:var(--mono);font-size:11px;font-weight:600;fill:var(--green);text-anchor:middle}
+.rv-h{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:8px}
+.rv-panel{max-height:380px;overflow-y:auto;padding-right:4px}
+.fr{background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--teal-dim);border-radius:10px;padding:9px 12px;margin-bottom:8px;font-family:var(--mono);font-size:12.5px;color:var(--ink-dim)}
+.fr.top{border-left-color:var(--gold)}
+.fr b{color:var(--gold);font-weight:600}
+.fr .vr{display:flex;justify-content:space-between;gap:12px;margin-top:4px;border-top:1px dashed var(--line);padding-top:4px}
+.fr .vr span:last-child{color:var(--teal);text-align:right}
+.rv table.st{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px;margin-top:6px}
+.rv table.st th,.rv table.st td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}
+.rv table.st th{color:var(--muted);font-weight:500}
+.rv table.st tr:first-child td{color:var(--gold)}
+.section-full .rv{background:var(--bg-panel-2);}
 </style>
 </head>
 <body>
@@ -173,7 +202,7 @@ footer p{font-size:13px; margin:0;}
   <div class="wrap">
     <span class="section-label">01 — ამოცანა 1</span>
     <h2 class="h-section">Same Tree</h2>
-    <p class="lede"><strong>ამოცანა:</strong> მოცემულია ორი ორობითი ხის root, დაადგინეთ, სტრუქტურულად იდენტურია თუ არა ისინი — იგივე კვანძების განლაგება და იგივე მნიშვნელობები.</p>
+    <p class="lede"><strong>ამოცანა:</strong> მოცემულია ორი ორობითი ხის root, დაადგინეთ, სტრუქტურულად იდენტურია თუ არა ისინი — მსგავსი კვანძების განლაგება და შესაბამის კვანძებზე იდენტური მნიშვნელობები.</p>
 
     <div class="code-window">
       <div class="code-titlebar"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span><span class="code-filename">same_tree.py</span></div>
@@ -184,15 +213,18 @@ footer p{font-size:13px; margin:0;}
     # მხოლოდ ერთი ცარიელია — ვერ იქნება იდენტური
     if r1 is None or r2 is None:
         return False
-    # მონაცემიც უნდა ემთხვეოდეს, და ორივე ქვეხეც რეკურსიულად
+    # მონაცემიც უნდა ემთხვეოდეს, და ორივე ქვეხიც რეკურსიულად
     return (r1.data == r2.data and
             is_identical(r1.left, r2.left) and
             is_identical(r1.right, r2.right))</code></pre>
     </div>
 
+    <h3 style="font-size:19px; margin:30px 0 6px;">ნაბიჯ-ნაბიჯ: call stack</h3>
+    <div data-viz="same"></div>
+
     <div class="callout insight">
       <span class="icon">💡</span>
-      <p><strong>ეს არის DFS, ჩვეული ჩონჩხის მცირე ვარიაცია:</strong> ლექცია 10-ის სამივე შემოვლის ალგორითმის მსგავსად, აქაც ვამოწმებთ საბაზისო შემთხვევას და შემდეგ რეკურსიულად ვამუშავებთ ორივე ქვეხეს — უბრალოდ ერთი ხის ნაცვლად, <strong>ორ</strong> ხეს ერთდროულად ვშემოივლით, ნაბიჯ-ნაბიჯ პარალელურად.</p>
+      <p><strong>ეს არის DFS, ჩვეული ჩონჩხის მცირე ვარიაცია:</strong> ლექცია 10-ის სამივე შემოვლის ალგორითმის მსგავსად, აქაც ვამოწმებთ საბაზისო შემთხვევას და შემდეგ რეკურსიულად ვამუშავებთ ორივე ქვეხეს — უბრალოდ ერთი ხის ნაცვლად, <strong>ორ</strong> ხეს ერთდროულად შემოვივლით, ნაბიჯ-ნაბიჯ ერთმანეთის პარალელურად.</p>
     </div>
 
     <table class="bigo-table">
@@ -219,6 +251,10 @@ footer p{font-size:13px; margin:0;}
     right_height = height(root.right)
     return max(left_height, right_height) + 1</code></pre>
     </div>
+
+    <h3 style="font-size:19px; margin:30px 0 6px;">ნაბიჯ-ნაბიჯ: call stack</h3>
+    <p style="font-size:14.5px;">დააკვირდით, როგორ ივსება <code>left_height</code> და <code>right_height</code> თითოეულ ბარათში და როგორ „ამოდის" შედეგი ფოთლებიდან root-მდე (მწვანე წარწერა კვანძთან).</p>
+    <div data-viz="depth"></div>
 
     <div class="callout warn">
       <span class="icon">⚠️</span>
@@ -256,10 +292,9 @@ footer p{font-size:13px; margin:0;}
     return left or right</code></pre>
     </div>
 
-    <div class="callout fix">
-      <span class="icon">🔍</span>
-      <p><strong>შესწორება ორიგინალ მასალასთან შედარებით:</strong> საწყისი კოდის რეკურსიულ ვერსიაში პარამეტრს <code>sum</code> ერქვა — ეს <strong>Python-ის ჩაშენებული ფუნქციის სახელს გადაფარავს</strong> (<code>sum()</code>). ამ კონკრეტულ ფუნქციაში ბაგას არ იწვევს (რადგან <code>sum()</code> შიგნით არ გამოიძახება), მაგრამ ეს საშიში პატერნია: თუ ვინმე მომავალში იმავე ფუნქციაში <code>sum()</code>-ის გამოძახება დასჭირდება, უცნაური და გაუგებარი შეცდომა გამოვა. საინტერესოა, რომ იმავე დეკის <strong>იტერაციული</strong> ვერსია (ქვემოთ) უკვე სწორად იყენებს <code>targetSum</code>-ს — გავაერთგვაროვნეთ ორივე ვერსია ამ სწორი სახელით.</p>
-    </div>
+    <h4 style="font-size:16px; margin:26px 0 6px;">რეკურსიული — ვიზუალურად</h4>
+    <p style="font-size:14.5px;">თითოეულ ბარათში ჩანს ამ გამოძახების <strong>საკუთარი</strong> <code>target_sum</code> და <code>remaining</code>. გაითვალისწინეთ: <code>right</code> ყოველთვის გამოითვლება, თუნდაც <code>left</code> უკვე <code>True</code> იყოს. სცადეთ target: 22, 26, 18, 100.</p>
+    <div data-viz="psum-rec"></div>
 
     <h3 style="font-size:19px; margin:34px 0 6px;">იტერაციული ამონახსნი</h3>
     <div class="code-window">
@@ -286,6 +321,10 @@ footer p{font-size:13px; margin:0;}
 
     return False</code></pre>
     </div>
+
+    <h4 style="font-size:16px; margin:26px 0 6px;">იტერაციული — ვიზუალურად</h4>
+    <p style="font-size:14.5px;">აქ ცალკე ბარათები აღარ გვაქვს — ერთი და იგივე ცვლადები (<code>node</code>, <code>current_sum</code>) ყოველ იტერაციაზე თავიდან ივსება, <code>stack</code> და <code>sums</code> კი პარალელურად იზრდება და მცირდება. <code>right</code> ბოლოს ემატება, ამიტომ პირველი გამოდის.</p>
+    <div data-viz="psum-iter"></div>
 
     <table class="bigo-table">
       <tr><th>მიდგომა</th><th>დროითი სირთულე</th><th>მეხსიერებითი სირთულე</th></tr>
@@ -491,7 +530,7 @@ footer p{font-size:13px; margin:0;}
         left_gain = max(gain(node.left), 0)
         right_gain = max(gain(node.right), 0)
 
-        # გზა, რომელიც ამ კვანძში "იხრება" (orost node-ს ორივე შვილს იყენებს)
+        # გზა, რომელიც ამ კვანძში "იხრება" (კვანძი ორივე შვილს იყენებს)
         price = node.data + left_gain + right_gain
         best = max(best, price)
 
@@ -598,6 +637,137 @@ function mirrorReset(){
 }
 
 renderMirrorSvg();
+</script>
+
+<!-- ===== ნაბიჯ-ნაბიჯ ვიზუალიზატორების ძრავა ===== -->
+<script>
+(function(){
+const N=(v,l,r)=>({v,l,r});
+const fmt=v=>v===true?'True':v===false?'False':String(v);
+
+/* ხის განლაგება (inorder x, depth y) */
+function lay(spec,pre,ox,out){let c=0,i=0;
+  const rec=(s,d)=>{if(!s)return null;const n={id:pre+(c++),v:s.v,y:d*58+30};
+    n.l=rec(s.l,d+1);n.x=ox+i++*42+24;n.r=rec(s.r,d+1);out.push(n);return n};
+  const root=rec(spec,0);return{root,width:ox+i*42};}
+
+/* Tracer */
+function Tr(){this.s=[];this.st=[];this.lb={};}
+Tr.prototype.snap=function(msg,cur,extra){
+  this.s.push(JSON.parse(JSON.stringify(Object.assign({st:this.st,lb:this.lb,cur:cur||[],msg},extra||{}))));};
+const setv=(f,k,v)=>{const e=f.vars.find(a=>a[0]===k);e?e[1]=fmt(v):f.vars.push([k,fmt(v)]);};
+const enter=(T,fn,args,nodes)=>{const f={fn,args,vars:[],nodes:nodes.filter(Boolean)};T.st.push(f);return f;};
+function leave(T,f,val,key,msg,ids){
+  T.st.pop();(ids||[]).forEach(id=>T.lb[id]=fmt(val));
+  const p=T.st[T.st.length-1];if(p&&key)setv(p,key,val);
+  T.snap(msg+' → return '+fmt(val),p?p.nodes:[]);return val;}
+
+/* ===== Same Tree ===== */
+const SA=N(1,N(2,N(4)),N(3)),SB=N(1,N(2,N(9)),N(3)),SC=N(1,N(2),N(3,N(4)));
+function traceSame(v){const T=new Tr(),out=[];
+  const A=lay(SA,'a',0,out),B=lay(v==='ok'?SA:v==='val'?SB:SC,'b',A.width+30,out);
+  const go=(x,y,key)=>{
+    const f=enter(T,'is_identical',`r1=${x?x.v:'None'}, r2=${y?y.v:'None'}`,[x&&x.id,y&&y.id]);
+    T.snap('გამოძახება is_identical('+(x?x.v:'None')+', '+(y?y.v:'None')+')',f.nodes);const ids=f.nodes;
+    if(!x&&!y)return leave(T,f,true,key,'ორივე None — იდენტურია',ids);
+    if(!x||!y)return leave(T,f,false,key,'მხოლოდ ერთია None',ids);
+    const eq=x.v===y.v;setv(f,'r1.data == r2.data',eq);
+    T.snap(`მონაცემების შედარება: ${x.v} vs ${y.v}`,f.nodes);
+    if(!eq)return leave(T,f,false,key,'მნიშვნელობები განსხვავდება',ids);
+    const l=go(x.l,y.l,'left');
+    if(!l)return leave(T,f,false,key,'მარცხენა ქვეხე False — and წყვეტს გამოთვლას',ids);
+    const r=go(x.r,y.r,'right');
+    return leave(T,f,r,key,'მარჯვენა ქვეხის შედეგი',ids);};
+  const res=go(A.root,B.root);T.snap('საბოლოო პასუხი: '+fmt(res),[]);return{nodes:out,steps:T.s};}
+
+/* ===== Max Depth ===== */
+const HT=N(3,N(9,N(4)),N(20,N(15),N(7)));
+function traceH(){const T=new Tr(),out=[],R=lay(HT,'h',0,out).root;
+  const go=(n,key)=>{
+    const f=enter(T,'height',`root=${n?n.v:'None'}`,[n&&n.id]);T.snap('გამოძახება height('+(n?n.v:'None')+')',f.nodes);
+    if(!n)return leave(T,f,-1,key,'root is None — საბაზისო შემთხვევა',[]);
+    const l=go(n.l,'left_height'),r=go(n.r,'right_height');
+    const h=Math.max(l,r)+1;setv(f,'max(l, r) + 1',`max(${l}, ${r}) + 1 = ${h}`);
+    T.snap('ორივე ქვეხის სიმაღლე ცნობილია',f.nodes);
+    return leave(T,f,h,key,'კვანძის სიმაღლე',[n.id]);};
+  const h=go(R);T.snap('ხის სიმაღლე = '+h,[]);return{nodes:out,steps:T.s};}
+
+/* ===== Path Sum ===== */
+const PT=N(5,N(4,N(11,N(7),N(2))),N(8,N(13),N(4,null,N(1))));
+function tracePR(t){const T=new Tr(),out=[],R=lay(PT,'p',0,out).root;
+  const go=(n,s,key)=>{
+    const f=enter(T,'has_path_sum',`root=${n.v}, target_sum=${s}`,[n.id]);
+    const rem=s-n.v;setv(f,'remaining',`${s} − ${n.v} = ${rem}`);
+    T.snap('გამოძახება: remaining = target_sum − root.data',f.nodes);
+    if(rem===0&&!n.l&&!n.r)return leave(T,f,true,key,'ფოთოლია და remaining == 0',[n.id]);
+    let l=false,r=false;
+    if(n.l)l=go(n.l,rem,'left');else setv(f,'left',false);
+    if(n.r)r=go(n.r,rem,'right');else setv(f,'right',false);
+    return leave(T,f,l||r,key,`left or right = ${fmt(l)} or ${fmt(r)}`,[n.id]);};
+  const res=go(R,t);T.snap('საბოლოო პასუხი: '+fmt(res),[]);return{nodes:out,steps:T.s};}
+
+function tracePI(t){const T=new Tr(),out=[],R=lay(PT,'p',0,out).root;
+  const stack=[R],sums=[R.v];let k=0;T.lb[R.id]=R.v;
+  const it=(msg,cur,vars)=>T.snap(msg,cur,{it:{k,vars,stack:stack.map((n,i)=>[n.id,n.v,sums[i]])}});
+  it('ინიციალიზაცია: stack = [root], sums = [root.data]',[],[['target_sum',t]]);
+  while(stack.length){k++;const n=stack.pop(),cs=sums.pop(),leaf=!n.l&&!n.r;
+    const vars=[['node',n.v],['current_sum',cs],['target_sum',t],['ფოთოლია?',fmt(leaf)],['current_sum == target_sum',fmt(cs===t)]];
+    it(`იტერაცია ${k}: pop() → node=${n.v}, current_sum=${cs}`,[n.id],vars);
+    if(leaf&&cs===t){it('ფოთოლია და ჯამი დაემთხვა → return True',[n.id],vars);return{nodes:out,steps:T.s};}
+    const pushed=[];
+    if(n.l){stack.push(n.l);sums.push(cs+n.l.v);T.lb[n.l.id]=cs+n.l.v;pushed.push('left');}
+    if(n.r){stack.push(n.r);sums.push(cs+n.r.v);T.lb[n.r.id]=cs+n.r.v;pushed.push('right');}
+    if(pushed.length)it(`push: ${pushed.join(' და ')} — შვილების დამატება (right ბოლოს, ამიტომ პირველი გამოვა)`,[n.id],vars);}
+  it('stack ცარიელია → return False',[],[['target_sum',t]]);return{nodes:out,steps:T.s};}
+
+/* ===== ძრავა ===== */
+function build(el,cfg){
+  el.classList.add('rv');
+  el.innerHTML=`<div class="rv-ctl">${cfg.ctl||''}<button class="btn ghost" data-a="prev">← უკან</button><button class="btn" data-a="next">წინ →</button><button class="btn ghost" data-a="play">▶ ავტო</button><button class="btn ghost" data-a="reset">↺</button><span class="rv-cnt"></span></div><div class="rv-grid"><svg></svg><div><div class="rv-h"></div><div class="rv-panel"></div></div></div><div class="viz-status"></div>`;
+  const q=s=>el.querySelector(s);let data,i=0,timer=null;
+  const stop=()=>{clearInterval(timer);timer=null;q('[data-a=play]').textContent='▶ ავტო';};
+  function load(){stop();data=cfg.run(el);i=0;draw();}
+  function draw(){
+    const s=data.steps[i],ns=data.nodes;
+    const stN=new Set(s.it?s.it.stack.map(a=>a[0]):s.st.flatMap(f=>f.nodes));
+    const W=Math.max(...ns.map(n=>n.x))+34,H=Math.max(...ns.map(n=>n.y))+36;
+    let h='';
+    ns.forEach(n=>[n.l,n.r].forEach(c=>{if(c)h+=`<line class="e" x1="${n.x}" y1="${n.y}" x2="${c.x}" y2="${c.y}"/>`;}));
+    ns.forEach(n=>{const c=s.cur.includes(n.id)?'cur':stN.has(n.id)?'st':'';
+      h+=`<circle class="n ${c}" cx="${n.x}" cy="${n.y}" r="17"/><text class="t" x="${n.x}" y="${n.y+4}">${n.v}</text>`;
+      if(s.lb[n.id]!==undefined)h+=`<text class="lb" x="${n.x+22}" y="${n.y-15}">${s.lb[n.id]}</text>`;});
+    const svg=q('svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
+    let p;
+    if(s.it){q('.rv-h').textContent='მიმდინარე იტერაციის ცვლადები';
+      const rows=s.it.vars.map(v=>`<div class="vr"><span>${v[0]}</span><span>${v[1]}</span></div>`).join('');
+      const tb=s.it.stack.slice().reverse().map((a,j)=>`<tr><td>${a[1]}${j===0?' ← top':''}</td><td>${a[2]}</td></tr>`).join('')||'<tr><td colspan="2">(ცარიელია)</td></tr>';
+      p=`<div class="fr top"><b>იტერაცია ${s.it.k||'—'}</b>${rows}</div><table class="st"><tr><th>stack (node)</th><th>sums</th></tr>${tb}</table>`;
+    }else{q('.rv-h').textContent='Call stack — ზემოთ უახლესი გამოძახებაა';
+      p=s.st.slice().reverse().map((f,j)=>`<div class="fr ${j===0?'top':''}"><b>${f.fn}</b>(${f.args})${f.vars.map(v=>`<div class="vr"><span>${v[0]}</span><span>${v[1]}</span></div>`).join('')}</div>`).join('')||'<div class="rv-h">(stack ცარიელია)</div>';}
+    q('.rv-panel').innerHTML=p;
+    q('.viz-status').innerHTML=s.msg;
+    q('.rv-cnt').textContent=`${i+1} / ${data.steps.length}`;
+    q('[data-a=prev]').disabled=i===0;q('[data-a=next]').disabled=i===data.steps.length-1;
+  }
+  el.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+    if(a==='next'&&i<data.steps.length-1){i++;draw();}
+    if(a==='prev'&&i>0){i--;draw();}
+    if(a==='reset')load();
+    if(a==='play'){if(timer){stop();return;}e.target.textContent='⏸ პაუზა';
+      timer=setInterval(()=>{if(i<data.steps.length-1){i++;draw();}else stop();},900);}});
+  el.addEventListener('change',load);
+  load();
+}
+
+const tgt='<label>target_sum</label><input type="number" value="22">';
+const CFG={
+  same:{ctl:'<select><option value="ok">იდენტური ხეები</option><option value="val">მნიშვნელობა განსხვავდება</option><option value="shape">სტრუქტურა განსხვავდება</option></select>',run:el=>traceSame(el.querySelector('select').value)},
+  depth:{run:()=>traceH()},
+  'psum-rec':{ctl:tgt,run:el=>tracePR(+el.querySelector('input').value)},
+  'psum-iter':{ctl:tgt,run:el=>tracePI(+el.querySelector('input').value)}
+};
+document.querySelectorAll('[data-viz]').forEach(el=>build(el,CFG[el.dataset.viz]));
+})();
 </script>
 </body>
 </html>
