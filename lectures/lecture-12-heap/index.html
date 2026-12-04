@@ -478,7 +478,7 @@ def heap_sort(arr: list) -> None:
     <p style="font-size:14.5px;"><strong>სივრცითი სირთულე Heap Sort-ისთვის: O(log n)</strong> (რეკურსიული <code>heapify</code>-ს call stack) — Merge Sort-ის <code>O(n)</code>-ისგან განსხვავებით, Heap Sort <strong>in-place</strong> მუშაობს, დამატებითი მასივის გარეშე.</p>
 
     <div class="callout insight">
-      <span class="icon">🤔</span>
+      
       <p><strong>საინტერესო დაკვირვება — Build Heap არის O(n), არა O(n log n):</strong> თუმცა ერთი <code>heapify</code>-ის გამოძახება <code>O(log n)</code>-ია და მას <code>n/2</code>-ჯერ ვიძახებთ (რაც პირველი შეხედვით <code>O(n log n)</code>-ს მოგვცემდა), მკაცრი მათემატიკური ანალიზი აჩვენებს, რომ ჯამური სირთულეა სინამდვილეში <code>O(n)</code> — რადგან ხის ქვედა დონეებზე (სადაც ყველაზე მეტი კვანძია) <code>heapify</code>-ს ძალიან მცირე სამუშაოს აკეთებინებთ, და მხოლოდ ცოტა კვანძს root-თან ახლოს სჭირდება ბევრი ნაბიჯი.</p>
     </div>
   </div>
