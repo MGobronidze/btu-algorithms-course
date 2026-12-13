@@ -134,6 +134,34 @@ details.exercise[open] summary::before{content:'–';}
 footer{ width:100%; display:flex; justify-content:center; align-items:center; justify-content:center; align-items:center; padding:40px 24px 60px; text-align:center; border-top:1px solid var(--line);}
 footer p{font-size:13px; margin:0;}
 .section-full{background:var(--bg-panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+
+/* TRACE & CALL STACK VISUALIZER STYLES */
+.algo-viz-box{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin:24px 0;}
+.section-full .algo-viz-box{background:var(--bg-panel-2);}
+.algo-viz-header{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--line);}
+.algo-viz-title{font-family:var(--mono); font-size:13px; color:var(--gold); font-weight:600;}
+
+.algo-viz-grid{display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 0.9fr); gap:16px; align-items:stretch;}
+@media (max-width:740px){.algo-viz-grid{grid-template-columns:1fr;}}
+.algo-tree-box{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:12px; display:flex; flex-direction:column; justify-content:space-between;}
+.algo-stack-box{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:12px; display:flex; flex-direction:column; max-height:330px; overflow-y:auto;}
+.algo-stack-title{font-family:var(--mono); font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:10px; display:flex; justify-content:space-between;}
+.stack-frames{display:flex; flex-direction:column-reverse; gap:8px;}
+.stack-frame{background:var(--bg-panel); border:1px solid var(--line); border-left:3px solid var(--muted); border-radius:8px; padding:9px 11px; font-family:var(--mono); font-size:12px; transition:all .2s;}
+.stack-frame.active{border-left-color:var(--gold); background:rgba(217,166,78,0.08); box-shadow:0 0 0 1px rgba(217,166,78,0.2);}
+.stack-frame.returning{border-left-color:var(--green); background:rgba(124,184,143,0.08);}
+.sf-head{display:flex; justify-content:space-between; align-items:center; color:var(--ink); font-weight:600; margin-bottom:5px;}
+.sf-depth{font-size:10.5px; color:var(--muted); background:var(--bg); padding:1px 6px; border-radius:4px;}
+.sf-vars{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;}
+.sf-var{background:var(--code-bg); border:1px solid var(--line); padding:2px 7px; border-radius:5px; font-size:11.5px; color:var(--ink-dim);}
+.sf-var b{color:var(--teal); font-weight:600;}
+.sf-ret{margin-top:6px; padding-top:5px; border-top:1px dashed var(--line); color:var(--green); font-size:11.5px;}
+.algo-code-line{font-family:var(--mono); font-size:12.5px; background:var(--code-bg); border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin-top:12px; color:var(--gold); overflow-x:auto; white-space:nowrap;}
+.algo-explain{font-size:13.5px; color:var(--ink-dim); margin-top:10px; padding:10px 12px; background:rgba(255,255,255,0.02); border-radius:8px; border-left:2px solid var(--teal);}
+.algo-step-badge{font-family:var(--mono); font-size:12px; color:var(--muted);}
+.btn-sm{padding:6px 12px; font-size:12.5px;}
+.viz-controls select{background:var(--bg); border:1px solid var(--line); border-radius:8px; color:var(--ink); padding:7px 10px; font-family:var(--mono); font-size:12.5px;}
+.algo-extra-state{font-family:var(--mono); font-size:12px; color:var(--teal); margin-top:8px; padding:6px 10px; background:var(--code-bg); border-radius:6px; border:1px solid var(--line);}
 </style>
 </head>
 <body>
@@ -146,7 +174,6 @@ footer p{font-size:13px; margin:0;}
       <a href="#pros-cons">დადებითი/უარყოფითი</a>
       <a href="#insert">ჩასმა</a>
       <a href="#search">ძებნა</a>
-      <a href="#viz">ინტერაქტიული BST</a>
       <a href="#delete">წაშლა</a>
       <a href="#treesort">Tree Sort</a>
       <a href="#industry">ინდუსტრია</a>
@@ -209,7 +236,7 @@ footer p{font-size:13px; margin:0;}
       <div class="insight-card">
         <div class="em">⚠️</div>
         <h4>უარყოფითი</h4>
-        <p>უარეს შემთხვევაში (თანმიმდევრულად ჩასმული მონაცემი) სირთულე ხდება <code>O(n)</code> — ხე „გადაგრძელდება" ერთ მიმართულებაში, ფაქტობრივად ბმულ სიად გადაიქცევა; დამატებითი მეხსიერება მაჩვენებლებისთვის; ფუნქციონალი შეზღუდულია ძებნა/ჩასმა/წაშლაზე.</p>
+        <p>უარეს შემთხვევაში (თანმიმდევრულად ჩასმული მონაცემი) სირთულე ხდება <code>O(n)</code> — ხე არაბალანსირებულია - წაგრძეკებულია ერთი მიმართულებით, ფაქტობრივად ბმულ სიად გადაიქცევა; დამატებითი მეხსიერება მაჩვენებლებისთვის; ფუნქციონალი შეზღუდულია ძებნა/ჩასმა/წაშლაზე.</p>
       </div>
     </div>
 
@@ -240,17 +267,38 @@ footer p{font-size:13px; margin:0;}
         root.right = insert(root.right, key)
     return root</code></pre>
     </div>
-
-    <div class="callout fix">
-      <span class="icon">🔍</span>
-      <p><strong>შესწორება ორიგინალ მასალასთან შედარებით:</strong> ორიგინალ სლაიდებში ჩასმის ფუნქცია იყენებდა ატრიბუტს <code>root.val</code>, ხოლო წაშლისა და Tree Sort-ის ფუნქციები — <code>root.key</code>-ს. ეს <strong>შეუსაბამობაა</strong> — ერთი და იგივე <code>Node</code> კლასის ორი განსხვავებული ატრიბუტის სახელი ერთმანეთს ეწინააღმდეგება, რაც კოდს გაუშვებადს გახდიდა, ერთად რომ გამოგვეყენებინა. გავაერთგვაროვნეთ ყველა ფუნქცია <code>data</code>-ზე — ლექცია 10-12-ის <code>Node</code> კლასის იმავე კონვენციით.</p>
-    </div>
-
     <table class="bigo-table">
       <tr><th>შემთხვევა</th><th>სირთულე</th></tr>
       <tr><td>საშუალო (დაბალანსებული ხე)</td><td class="num">O(log n)</td></tr>
       <tr><td>უარესი (გადახრილი ხე)</td><td class="num">O(n)</td></tr>
     </table>
+
+    <!-- INSERT VISUALIZER -->
+    <div class="algo-viz-box" id="viz-insert-box">
+      <div class="algo-viz-header">
+        <span class="algo-viz-title">ვიზუალიზაცია: insert(root, key) — რეკურსიული სტეკი და სკოუპები</span>
+        <span class="algo-step-badge" id="ins-step-badge">ნაბიჯი 0 / 0</span>
+      </div>
+      <div class="viz-controls">
+        <label for="ins-key">ჩასასმელი <code>key</code>:</label>
+        <input type="number" id="ins-key" value="35">
+        <button class="btn btn-sm" onclick="insStart()">▶ გაშვება</button>
+        <button class="btn ghost btn-sm" onclick="insStep(-1)">← წინა</button>
+        <button class="btn ghost btn-sm" onclick="insStep(1)">შემდეგი →</button>
+        <button class="btn ghost btn-sm" onclick="insResetTree()">↺ ხის განულება</button>
+      </div>
+      <div class="algo-viz-grid">
+        <div class="algo-tree-box">
+          <div class="tree-svg-wrap" style="margin:0; padding:8px;"><svg id="ins-svg" viewBox="0 0 360 200" style="width:100%; display:block;"></svg></div>
+          <div class="algo-code-line" id="ins-code">აირჩიეთ key და დააჭირეთ „გაშვებას"</div>
+        </div>
+        <div class="algo-stack-box">
+          <div class="algo-stack-title"><span>Call Stack (ზემოთ = აქტიური სკოუპი)</span><span>Scope</span></div>
+          <div class="stack-frames" id="ins-stack"></div>
+        </div>
+      </div>
+      <div class="algo-explain" id="ins-explain">დააკვირდით, როგორ იქმნება ახალი ფუნქციის ჩარჩო (frame) ყოველ რეკურსიულ გამოძახებაზე საკუთარი <code>root</code> და <code>key</code> ცვლადებით, ხოლო ბაზისურ შემთხვევაზე (<code>root is None</code>) ახალი კვანძი უკან უბრუნდება მშობელ სკოუპს.</div>
+    </div>
   </div>
 </section>
 
@@ -276,32 +324,32 @@ footer p{font-size:13px; margin:0;}
       <span class="icon">🎯</span>
       <p><strong>ეს არის ორობითი ძებნის (ლექცია 3) ხის ვერსია:</strong> დალაგებულ მასივში ორობითი ძებნა ყოველ ნაბიჯზე შუა ელემენტს ამოწმებს და ნახევარს გამორიცხავს. BST-ში იგივე ხდება — უბრალოდ „შუა ელემენტი" უკვე ცალკე კვანძადაა შენახული, და მარცხენა/მარჯვენა „ნახევრები" უკვე ცალკე ქვეხეებადაა ორგანიზებული. ამიტომაცაა სირთულე იგივე — <code>O(log n)</code> დაბალანსებულ ხეზე.</p>
     </div>
-  </div>
-</section>
 
-<!-- ============ VISUALIZER ============ -->
-<section id="viz">
-  <div class="wrap-wide">
-    <span class="section-label">05 — სცადეთ თავად</span>
-    <h2 class="h-section">ააგეთ და მოძებნეთ საკუთარი BST</h2>
-    <p class="lede">ჩაწერეთ რიცხვები — თანმიმდევრულად ჩაისმევა BST-ის წესის დაცვით. შემდეგ სცადეთ ძებნა და ნახეთ, რომელი გზა გაივლის ალგორითმმა root-იდან.</p>
-
-    <div class="viz-panel">
-      <div class="viz-controls">
-        <label for="bstInput">ჩასასმელი მიმდევრობა:</label>
-        <input type="text" id="bstInput" value="50,30,70,20,40,60,80,10,45">
-        <button class="btn" onclick="bstInit()">↺ ხის აგება</button>
+    <!-- SEARCH VISUALIZER -->
+    <div class="algo-viz-box" id="viz-search-box">
+      <div class="algo-viz-header">
+        <span class="algo-viz-title">ვიზუალიზაცია: search(root, key) — რეკურსიული სტეკი და დაბრუნება</span>
+        <span class="algo-step-badge" id="srch-step-badge">ნაბიჯი 0 / 0</span>
       </div>
       <div class="viz-controls">
-        <label for="bstSearchVal">საძიებელი:</label>
-        <input type="number" id="bstSearchVal" value="45">
-        <button class="btn ghost" onclick="bstSearchInit()">ძებნის დაწყება</button>
-        <button class="btn ghost" onclick="bstSearchStep()">შემდეგი ნაბიჯი →</button>
+        <label for="srch-key">საძიებელი <code>key</code>:</label>
+        <input type="number" id="srch-key" value="40">
+        <button class="btn btn-sm" onclick="srchStart()">▶ ძებნა</button>
+        <button class="btn ghost btn-sm" onclick="srchStep(-1)">← წინა</button>
+        <button class="btn ghost btn-sm" onclick="srchStep(1)">შემდეგი →</button>
       </div>
-      <div class="tree-svg-wrap"><svg id="bstSvg" viewBox="0 0 480 220" style="width:100%; max-width:520px; display:block; margin:0 auto;"></svg></div>
-      <div class="viz-status" id="bstStatus"></div>
+      <div class="algo-viz-grid">
+        <div class="algo-tree-box">
+          <div class="tree-svg-wrap" style="margin:0; padding:8px;"><svg id="srch-svg" viewBox="0 0 360 200" style="width:100%; display:block;"></svg></div>
+          <div class="algo-code-line" id="srch-code">აირჩიეთ key (მაგ. 40 ან 65) და დააჭირეთ „ძებნას"</div>
+        </div>
+        <div class="algo-stack-box">
+          <div class="algo-stack-title"><span>Call Stack</span><span>Scope</span></div>
+          <div class="stack-frames" id="srch-stack"></div>
+        </div>
+      </div>
+      <div class="algo-explain" id="srch-explain">დააკვირდით, როგორ იცვლება <code>root</code> ცვლადის მნიშვნელობა თითოეულ ჩადგმულ სკოუპში და როგორ გადაეცემა ნაპოვნი კვანძი (ან <code>None</code>) სტეკის გავლით საწყის გამოძახებას.</div>
     </div>
-    <p class="viz-note">ოქროსფერი, წყვეტილი ჩარჩო — ძებნის გზაზე მდგომი კვანძი. მწვანე — ნაპოვნია. წითელი — იქ, სადაც ძებნამ დაადგინა, რომ ელემენტი არ არსებობს.</p>
   </div>
 </section>
 
@@ -374,6 +422,33 @@ def delete_node(root: "Node", key) -> "Node":
       <tr><th>დროითი სირთულე</th><th>მეხსიერებითი სირთულე</th></tr>
       <tr><td class="num">O(h)</td><td class="num">O(h)</td></tr>
     </table>
+
+    <!-- DELETE VISUALIZER -->
+    <div class="algo-viz-box" id="viz-delete-box">
+      <div class="algo-viz-header">
+        <span class="algo-viz-title">ვიზუალიზაცია: delete_node(root, key) — სამივე შემთხვევა და რეკურსია</span>
+        <span class="algo-step-badge" id="del-step-badge">ნაბიჯი 0 / 0</span>
+      </div>
+      <div class="viz-controls">
+        <label for="del-key">წასაშლელი <code>key</code>:</label>
+        <input type="number" id="del-key" value="30">
+        <button class="btn btn-sm" onclick="delStart()">▶ წაშლა</button>
+        <button class="btn ghost btn-sm" onclick="delStep(-1)">← წინა</button>
+        <button class="btn ghost btn-sm" onclick="delStep(1)">შემდეგი →</button>
+        <button class="btn ghost btn-sm" onclick="delResetTree()">↺ ხის აღდგენა</button>
+      </div>
+      <div class="algo-viz-grid">
+        <div class="algo-tree-box">
+          <div class="tree-svg-wrap" style="margin:0; padding:8px;"><svg id="del-svg" viewBox="0 0 380 210" style="width:100%; display:block;"></svg></div>
+          <div class="algo-code-line" id="del-code">სცადეთ: 20 (ფოთოლი), 70 (1 შვილი), ან 30 / 50 (2 შვილი)</div>
+        </div>
+        <div class="algo-stack-box">
+          <div class="algo-stack-title"><span>Call Stack (delete_node / get_successor)</span><span>Scope</span></div>
+          <div class="stack-frames" id="del-stack"></div>
+        </div>
+      </div>
+      <div class="algo-explain" id="del-explain">2 შვილის შემთხვევაში დააკვირდით, როგორ ჩნდება სტეკზე ჯერ <code>get_successor</code>, ხოლო შემდეგ — ჩადგმული რეკურსიული გამოძახება <code>delete_node(root.right, succ.data)</code>.</div>
+    </div>
   </div>
 </section>
 
@@ -403,10 +478,6 @@ def tree_sort(arr: list) -> list:
     return result</code></pre>
     </div>
 
-    <div class="callout fix">
-      <span class="icon">🔍</span>
-      <p><strong>დამატებითი გაწმენდა:</strong> ორიგინალი <code>treeins</code>/<code>insert</code> ფუნქციები იყენებდნენ <code>global root</code>-ს — გლობალურ, ფუნქციის გარეთ არსებულ ცვლადს, რომელსაც ფუნქცია მდუმარედ ცვლიდა. ეს არღვევს კურსის განმავლობაში დამკვიდრებულ პატერნს (ბმული სია, ხე — ყველგან ახალ root/head-ს ვაბრუნებდით, გლობალურ მდგომარეობას ვერიდებოდით): გლობალური ცვლადები ართულებენ ტესტირებას და შეცდომების პოვნას დიდ პროგრამებში. ზემოთ მოცემული ვერსია <code>root</code>-ს ლოკალურად, ცალსახად აბრუნებს — ისევე, როგორც ამას ვაკეთებდით ლექცია 7-9-ის ბმული სიის ფუნქციებში.</p>
-    </div>
 
     <table class="bigo-table">
       <tr><th>შემთხვევა</th><th>დროითი სირთულე</th></tr>
@@ -414,6 +485,33 @@ def tree_sort(arr: list) -> list:
       <tr><td>უარესი (თანმიმდევრული შემავალი)</td><td class="num">O(n²)</td></tr>
     </table>
     <p style="font-size:14.5px;"><strong>სივრცითი სირთულე: O(n)</strong> — თავად BST-ის აგებას სჭირდება ეს სივრცე. ეს განასხვავებს Tree Sort-ს Heap Sort-ისგან (ლექცია 12), რომელიც <code>O(log n)</code>-ში, თითქმის in-place მუშაობდა.</p>
+
+    <!-- TREE SORT VISUALIZER -->
+    <div class="algo-viz-box" id="viz-ts-box">
+      <div class="algo-viz-header">
+        <span class="algo-viz-title">ვიზუალიზაცია: tree_sort(arr) — ფაზა 1 (აგება) და ფაზა 2 (Inorder)</span>
+        <span class="algo-step-badge" id="ts-step-badge">ნაბიჯი 0 / 0</span>
+      </div>
+      <div class="viz-controls">
+        <label for="ts-arr">მასივი <code>arr</code>:</label>
+        <input type="text" id="ts-arr" value="40, 20, 60, 10, 30, 50">
+        <button class="btn btn-sm" onclick="tsStart()">▶ გაშვება</button>
+        <button class="btn ghost btn-sm" onclick="tsStep(-1)">← წინა</button>
+        <button class="btn ghost btn-sm" onclick="tsStep(1)">შემდეგი →</button>
+      </div>
+      <div class="algo-viz-grid">
+        <div class="algo-tree-box">
+          <div class="tree-svg-wrap" style="margin:0; padding:8px;"><svg id="ts-svg" viewBox="0 0 360 190" style="width:100%; display:block;"></svg></div>
+          <div class="algo-extra-state" id="ts-result-bar">result = []</div>
+          <div class="algo-code-line" id="ts-code">დააჭირეთ „გაშვებას" Tree Sort-ის სანახავად</div>
+        </div>
+        <div class="algo-stack-box">
+          <div class="algo-stack-title"><span>Call Stack (tree_sort → insert / inorder)</span><span>Scope</span></div>
+          <div class="stack-frames" id="ts-stack"></div>
+        </div>
+      </div>
+      <div class="algo-explain" id="ts-explain">დააკვირდით, როგორ მუშაობს <code>inorder(root, result)</code>: ჯერ სრულად იხსნება მარცხენა შტო (<code>inorder(root.left)</code>), შემდეგ ემატება მიმდინარე <code>root.data</code>, ბოლოს კი — მარჯვენა შტო.</div>
+    </div>
   </div>
 </section>
 
@@ -442,7 +540,7 @@ def tree_sort(arr: list) -> list:
       <div class="insight-card">
         <div class="em">🎮</div>
         <h4>თამაშების დეველოპმენტი</h4>
-        <p>სივრცითი ინდექსაცია (obiექტების სწრაფად პოვნა კოორდინატის მიხედვით) ხშირად იყენებს BST-ის იდეებზე დაფუძნებულ სტრუქტურებს (მაგ. k-d ხეები).</p>
+        <p>სივრცითი ინდექსაცია (ობიექტების სწრაფად პოვნა კოორდინატის მიხედვით) ხშირად იყენებს BST-ის იდეებზე დაფუძნებულ სტრუქტურებს (მაგ. k-d ხეები).</p>
       </div>
     </div>
   </div>
@@ -455,7 +553,7 @@ def tree_sort(arr: list) -> list:
     <h2 class="h-section">დამატებითი პრაქტიკა</h2>
     <p class="lede">დღეს ნასწავლი ტექნიკების ბუნებრივი გაგრძელება — <em>BST-ზე დამატებით ამოცანებს კურსის მომდევნო ეტაპზე ღრმად შევეხებით</em>.</p>
 
-    <details class="exercise">
+    <details class="exercise" ontoggle="if(this.open && !window.rsInitDone){window.rsInitDone=true; rsStart();}">
       <summary>Range Sum of BST <span class="badge badge-easy">მარტივი</span></summary>
       <div class="ex-body">
         <p>დააბრუნეთ ყველა იმ კვანძის მონაცემის ჯამი, რომლებიც <code>[low, high]</code> დიაპაზონშია (LeetCode 938).</p>
@@ -472,10 +570,36 @@ def tree_sort(arr: list) -> list:
             + range_sum_bst(root.right, low, high))</code></pre>
         </div>
         <p><strong>BST-ის თვისების პირდაპირი გამოყენება:</strong> თუ მიმდინარე კვანძი დიაპაზონს გარეთაა, BST-ის წესის წყალობით ზუსტად ვიცით, რომელი მთელი ქვეხე შეგვიძლია სრულად გამოვტოვოთ — ჩვეულებრივ ორობით ხეზე ეს შეუძლებელი იქნებოდა.</p>
+
+        <!-- RANGE SUM VISUALIZER -->
+        <div class="algo-viz-box">
+          <div class="algo-viz-header">
+            <span class="algo-viz-title">ვიზუალიზაცია: range_sum_bst(root, low, high) — შტოების მოჭრა და ჯამი</span>
+            <span class="algo-step-badge" id="rs-step-badge">ნაბიჯი 0 / 0</span>
+          </div>
+          <div class="viz-controls">
+            <label><code>low</code>:</label><input type="number" id="rs-low" value="25">
+            <label><code>high</code>:</label><input type="number" id="rs-high" value="55">
+            <button class="btn btn-sm" onclick="rsStart()">▶ გაშვება</button>
+            <button class="btn ghost btn-sm" onclick="rsStep(-1)">← წინა</button>
+            <button class="btn ghost btn-sm" onclick="rsStep(1)">შემდეგი →</button>
+          </div>
+          <div class="algo-viz-grid">
+            <div class="algo-tree-box">
+              <div class="tree-svg-wrap" style="margin:0; padding:8px;"><svg id="rs-svg" viewBox="0 0 360 190" style="width:100%; display:block;"></svg></div>
+              <div class="algo-code-line" id="rs-code">დააჭირეთ „გაშვებას"</div>
+            </div>
+            <div class="algo-stack-box">
+              <div class="algo-stack-title"><span>Call Stack</span><span>Scope</span></div>
+              <div class="stack-frames" id="rs-stack"></div>
+            </div>
+          </div>
+          <div class="algo-explain" id="rs-explain">ნახეთ, როგორ გამოირიცხება მთელი ქვეხეები <code>root.data &lt; low</code> ან <code>root.data &gt; high</code> პირობისას.</div>
+        </div>
       </div>
     </details>
 
-    <details class="exercise">
+    <details class="exercise" ontoggle="if(this.open && !window.kthInitDone){window.kthInitDone=true; kthStart();}">
       <summary>Kth Smallest Element in a BST <span class="badge badge-medium">საშუალო</span></summary>
       <div class="ex-body">
         <p>იპოვეთ k-ურად უმცირესი მნიშვნელობა BST-ში (LeetCode 230).</p>
@@ -496,10 +620,35 @@ def tree_sort(arr: list) -> list:
     return None</code></pre>
         </div>
         <p><strong>დღევანდელი Inorder-ის თვისების პირდაპირი გამოყენება:</strong> ვინაიდან Inorder Traversal ყოველთვის აბრუნებს დალაგებულ თანმიმდევრობას, k-ურად უმცირესი უბრალოდ Inorder-ის <code>k</code>-ური ელემენტია. აქ გამოყენებულია იტერაციული Inorder (მკაფიო stack-ით, ლექცია 11-ის „რეკურსია vs იტერაცია" თემის გაგრძელება) — შეგვიძლია <strong>ადრე</strong> შევჩერდეთ, როგორც კი <code>k</code>-ურ ელემენტს მივაღწევთ, სრული შემოვლის დასრულების მოლოდინის გარეშე.</p>
+
+        <!-- KTH SMALLEST VISUALIZER -->
+        <div class="algo-viz-box">
+          <div class="algo-viz-header">
+            <span class="algo-viz-title">ვიზუალიზაცია: kth_smallest(root, k) — იტერაციული Stack და ცვლადები</span>
+            <span class="algo-step-badge" id="kth-step-badge">ნაბიჯი 0 / 0</span>
+          </div>
+          <div class="viz-controls">
+            <label><code>k</code>:</label><input type="number" id="kth-k" value="3" min="1" max="7">
+            <button class="btn btn-sm" onclick="kthStart()">▶ გაშვება</button>
+            <button class="btn ghost btn-sm" onclick="kthStep(-1)">← წინა</button>
+            <button class="btn ghost btn-sm" onclick="kthStep(1)">შემდეგი →</button>
+          </div>
+          <div class="algo-viz-grid">
+            <div class="algo-tree-box">
+              <div class="tree-svg-wrap" style="margin:0; padding:8px;"><svg id="kth-svg" viewBox="0 0 360 190" style="width:100%; display:block;"></svg></div>
+              <div class="algo-code-line" id="kth-code">დააჭირეთ „გაშვებას"</div>
+            </div>
+            <div class="algo-stack-box">
+              <div class="algo-stack-title"><span>ლოკალური ცვლადები და explicit stack</span><span>Scope</span></div>
+              <div class="stack-frames" id="kth-stack"></div>
+            </div>
+          </div>
+          <div class="algo-explain" id="kth-explain">დააკვირდით, როგორ იცვლება <code>curr</code>, <code>count</code> და <code>stack</code> სია თითოეულ იტერაციაზე და როგორ სრულდება ფუნქცია ადრეულად (early return), როცა <code>count == k</code>.</div>
+        </div>
       </div>
     </details>
 
-    <details class="exercise">
+    <details class="exercise" ontoggle="if(this.open && !window.recInitDone){window.recInitDone=true; recStart();}">
       <summary>Recover Binary Search Tree <span class="badge badge-hard">რთული</span></summary>
       <div class="ex-body">
         <p>BST-ში ორი კვანძის მონაცემი შემთხვევით არის გაცვლილი, რის გამოც ხე აღარ არის ვალიდური BST. გამოასწორეთ ხე <strong>ადგილზევე</strong> (in-place), O(1) დამატებითი სივრცით (LeetCode 99).</p>
@@ -528,6 +677,35 @@ def tree_sort(arr: list) -> list:
     first.data, second.data = second.data, first.data</code></pre>
         </div>
         <p><strong>საკვანძო დაკვირვება:</strong> ვალიდურ BST-ში Inorder თანმიმდევრობა მკაცრად ზრდადია — ორი გაცვლილი კვანძი ამ თანმიმდევრობაში ან ერთ, ან ორ ადგილას შექმნის „დარღვევას" (წინა ელემენტი > შემდეგი). პირველი დარღვევისას ვინახავთ „საეჭვო" წყვილის პირველ წევრს (<code>first</code>); ნებისმიერ შემდეგ დარღვევაში ვაახლებთ მეორეს (<code>second</code>) — ეს ორი შემთხვევა ფარავს როგორც მეზობელი, ისე შორეული კვანძების გაცვლას.</p>
+
+        <!-- RECOVER BST VISUALIZER -->
+        <div class="algo-viz-box">
+          <div class="algo-viz-header">
+            <span class="algo-viz-title">ვიზუალიზაცია: recover_tree(root) — prev, first, second და გაცვლა</span>
+            <span class="algo-step-badge" id="rec-step-badge">ნაბიჯი 0 / 0</span>
+          </div>
+          <div class="viz-controls">
+            <label for="rec-preset">სცენარი:</label>
+            <select id="rec-preset">
+              <option value="far">შორეული გაცვლა (30 ↔ 70)</option>
+              <option value="adj">მეზობელი გაცვლა (40 ↔ 50)</option>
+            </select>
+            <button class="btn btn-sm" onclick="recStart()">▶ გაშვება</button>
+            <button class="btn ghost btn-sm" onclick="recStep(-1)">← წინა</button>
+            <button class="btn ghost btn-sm" onclick="recStep(1)">შემდეგი →</button>
+          </div>
+          <div class="algo-viz-grid">
+            <div class="algo-tree-box">
+              <div class="tree-svg-wrap" style="margin:0; padding:8px;"><svg id="rec-svg" viewBox="0 0 360 190" style="width:100%; display:block;"></svg></div>
+              <div class="algo-code-line" id="rec-code">დააჭირეთ „გაშვებას"</div>
+            </div>
+            <div class="algo-stack-box">
+              <div class="algo-stack-title"><span>ლოკალური ცვლადები და stack</span><span>Scope</span></div>
+              <div class="stack-frames" id="rec-stack"></div>
+            </div>
+          </div>
+          <div class="algo-explain" id="rec-explain">დააკვირდით, როგორ პოულობს პირობა <code>prev.data &gt; curr.data</code> დარღვევას და როგორ აფიქსირებს <code>first</code> და <code>second</code> მიმთითებლებს.</div>
+        </div>
       </div>
     </details>
   </div>
@@ -573,129 +751,792 @@ sections.forEach(s=>spy.observe(s));
   svg.innerHTML = content;
 })();
 
-/* ============ INTERACTIVE BST ============ */
-let bstNodes = {};
-let bstNextId = 0;
-let bstRootId = null;
-let bstSearchPath = [];
-let bstSearchIdx = 0;
+/* ============ SHARED TREE & CALL STACK VISUALIZATION ENGINE ============ */
+function cloneTree(node){
+  if(!node) return null;
+  return { id: node.id, val: node.val, left: cloneTree(node.left), right: cloneTree(node.right) };
+}
 
-function bstInsert(id, val){
-  if(id === null){
-    const newId = bstNextId++;
-    bstNodes[newId] = {val, left:null, right:null};
-    return newId;
+function buildTreeFromArray(arr){
+  let nextId = 1;
+  function ins(root, v){
+    if(!root) return { id: nextId++, val: v, left: null, right: null };
+    if(v < root.val) root.left = ins(root.left, v);
+    else if(v > root.val) root.right = ins(root.right, v);
+    return root;
   }
-  if(val < bstNodes[id].val) bstNodes[id].left = bstInsert(bstNodes[id].left, val);
-  else if(val > bstNodes[id].val) bstNodes[id].right = bstInsert(bstNodes[id].right, val);
-  return id;
+  let r = null;
+  arr.forEach(v => { r = ins(r, v); });
+  return { root: r, nextId };
 }
 
-function bstInit(){
-  const raw = document.getElementById('bstInput').value;
-  const vals = raw.split(',').map(s=>parseInt(s.trim(),10)).filter(x=>!isNaN(x));
-  if(vals.length < 1 || vals.length > 20){ alert('შეიყვანეთ 1-20 რიცხვი, მძიმით გამოყოფილი.'); return; }
-  bstNodes = {}; bstNextId = 0; bstRootId = null;
-  vals.forEach(v => { bstRootId = bstInsert(bstRootId, v); });
-  bstSearchPath = []; bstSearchIdx = 0;
-  renderBstSvg(new Set(), null);
-  document.getElementById('bstStatus').innerHTML = `ხე აგებულია ${vals.length} მნიშვნელობით. ახლა სცადეთ ძებნა.`;
-}
-
-function bstSearchInit(){
-  const target = parseInt(document.getElementById('bstSearchVal').value, 10);
-  if(isNaN(target)){ return; }
-  bstSearchPath = [];
-  let curId = bstRootId;
-  while(curId !== null){
-    bstSearchPath.push(curId);
-    if(target === bstNodes[curId].val) break;
-    curId = target < bstNodes[curId].val ? bstNodes[curId].left : bstNodes[curId].right;
-  }
-  bstSearchIdx = 0;
-  renderBstSvg(new Set(), null);
-  document.getElementById('bstStatus').innerHTML = `მზადაა ${target}-ის ძებნისთვის — დააჭირეთ „შემდეგი ნაბიჯს".`;
-}
-
-function bstSearchStep(){
-  if(bstSearchPath.length === 0){ bstSearchInit(); return; }
-  if(bstSearchIdx >= bstSearchPath.length) return;
-  const target = parseInt(document.getElementById('bstSearchVal').value, 10);
-  const visitedIds = new Set(bstSearchPath.slice(0, bstSearchIdx+1));
-  const curId = bstSearchPath[bstSearchIdx];
-  const isLast = bstSearchIdx === bstSearchPath.length - 1;
-  const found = isLast && bstNodes[curId].val === target;
-
-  let statusText;
-  if(found){
-    statusText = `ნაპოვნია! ${target} === ${bstNodes[curId].val}`;
-    renderBstSvg(visitedIds, curId, found ? 'found' : null);
-  } else if(isLast){
-    statusText = `ძებნა დასრულდა ${bstNodes[curId].val}-ზე — ${target} ხეში არ არსებობს.`;
-    renderBstSvg(visitedIds, curId, 'absent');
-  } else {
-    const dir = target < bstNodes[curId].val ? 'მარცხნივ' : 'მარჯვნივ';
-    statusText = `მიმდინარე კვანძი: ${bstNodes[curId].val}. ${target} ${target < bstNodes[curId].val ? '<' : '>'} ${bstNodes[curId].val} → ვაგრძელებთ ${dir}.`;
-    renderBstSvg(visitedIds, curId, null);
-  }
-  document.getElementById('bstStatus').innerHTML = statusText;
-  bstSearchIdx++;
-}
-
-function renderBstSvg(pathIds, currentId, currentState){
-  if(bstRootId === null){
-    document.getElementById('bstSvg').innerHTML = '';
+function drawTraceSvg(svgId, root, highlights = {}){
+  const svg = document.getElementById(svgId);
+  if(!svg) return;
+  if(!root){
+    svg.setAttribute('viewBox', '0 0 360 140');
+    svg.innerHTML = `<text x="180" y="74" fill="#7C849A" font-family="JetBrains Mono" font-size="13" text-anchor="middle">root = None (ცარიელი ხე)</text>`;
     return;
   }
   const laidOut = [];
-  function layout(id, depth, counter){
-    if(id === null) return null;
-    const nodeIdx = laidOut.length;
-    laidOut.push({id, val:bstNodes[id].val, depth});
-    const leftIdx = layout(bstNodes[id].left, depth+1, counter);
-    const rightIdx = layout(bstNodes[id].right, depth+1, counter);
-    if(leftIdx === null && rightIdx === null){
-      laidOut[nodeIdx].x = counter.next++;
+  function layout(nd, depth, counter){
+    if(!nd) return null;
+    const idx = laidOut.length;
+    laidOut.push({ id: nd.id, val: nd.val, depth });
+    
+    const lIdx = layout(nd.left, depth+1, counter);
+    // თუ მხოლოდ მარჯვენა შვილი ჰყავს, გამოვტოვოთ ნახევარი ბიჯი, რომ მარჯვნივ გადაიხაროს
+    if(lIdx === null && nd.right !== null) counter.next += 0.55;
+    
+    const rIdx = layout(nd.right, depth+1, counter);
+    // თუ მხოლოდ მარცხენა შვილი ჰყავს, გამოვტოვოთ ნახევარი ბიჯი, რომ მშობელი მარჯვნივ დადგეს
+    if(rIdx === null && nd.left !== null) counter.next += 0.55;
+
+    if(lIdx === null && rIdx === null){
+      laidOut[idx].x = counter.next++;
+    } else if(lIdx !== null && rIdx !== null){
+      laidOut[idx].x = (laidOut[lIdx].x + laidOut[rIdx].x) / 2;
+    } else if(lIdx !== null){
+      laidOut[idx].x = laidOut[lIdx].x + 0.55;
     } else {
-      const xs = [];
-      if(leftIdx !== null) xs.push(laidOut[leftIdx].x);
-      if(rightIdx !== null) xs.push(laidOut[rightIdx].x);
-      laidOut[nodeIdx].x = xs.reduce((a,b)=>a+b,0)/xs.length;
+      laidOut[idx].x = laidOut[rIdx].x - 0.55;
     }
-    laidOut[nodeIdx].leftIdx = leftIdx;
-    laidOut[nodeIdx].rightIdx = rightIdx;
-    return nodeIdx;
+
+    laidOut[idx].lIdx = lIdx;
+    laidOut[idx].rIdx = rIdx;
+    return idx;
   }
-  layout(bstRootId, 0, {next:0});
+  layout(root, 0, {next:0});
 
-  const spacingX = 42, spacingY = 42, pad = 26;
-  const maxX = Math.max(...laidOut.map(nd=>nd.x));
-  const maxDepth = Math.max(...laidOut.map(nd=>nd.depth));
-  const width = (maxX+1)*spacingX + pad*2;
-  const height = (maxDepth+1)*spacingY + pad*2;
-  const svg = document.getElementById('bstSvg');
-  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  const spacingX = 46, spacingY = 46, pad = 28;
+  const minX = Math.min(...laidOut.map(n=>n.x));
+  laidOut.forEach(n => n.x -= minX); // ნორმალიზება 0-დან
 
-  function pos(nd){ return {x: pad + nd.x*spacingX, y: pad + nd.depth*spacingY}; }
-  let content = '';
+  const maxX = Math.max(...laidOut.map(n=>n.x));
+  const maxD = Math.max(...laidOut.map(n=>n.depth));
+  const w = Math.max(260, (maxX+1)*spacingX + pad*2);
+  const h = Math.max(140, (maxD+1)*spacingY + pad*2);
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  const pos = nd => ({ x: pad + nd.x*spacingX + (w - ((maxX+1)*spacingX + pad*2))/2, y: pad + nd.depth*spacingY });
+
+  let html = '';
   laidOut.forEach(nd=>{
     const p = pos(nd);
-    if(nd.leftIdx !== null) content += `<line class="edge" x1="${p.x}" y1="${p.y}" x2="${pos(laidOut[nd.leftIdx]).x}" y2="${pos(laidOut[nd.leftIdx]).y}"/>`;
-    if(nd.rightIdx !== null) content += `<line class="edge" x1="${p.x}" y1="${p.y}" x2="${pos(laidOut[nd.rightIdx]).x}" y2="${pos(laidOut[nd.rightIdx]).y}"/>`;
+    if(nd.lIdx !== null){
+      const lp = pos(laidOut[nd.lIdx]);
+      html += `<line class="edge" x1="${p.x}" y1="${p.y}" x2="${lp.x}" y2="${lp.y}"/>`;
+      html += `<text x="${(p.x+lp.x)/2 - 7}" y="${(p.y+lp.y)/2}" style="font-size:9.5px; fill:#7C849A;">L</text>`;
+    }
+    if(nd.rIdx !== null){
+      const rp = pos(laidOut[nd.rIdx]);
+      html += `<line class="edge" x1="${p.x}" y1="${p.y}" x2="${rp.x}" y2="${rp.y}"/>`;
+      html += `<text x="${(p.x+rp.x)/2 + 7}" y="${(p.y+rp.y)/2}" style="font-size:9.5px; fill:#7C849A;">R</text>`;
+    }
   });
   laidOut.forEach(nd=>{
     const p = pos(nd);
     let cls = 'node-circle';
-    if(pathIds.has(nd.id)) cls += ' path';
-    if(nd.id === currentId && currentState === 'found') cls = 'node-circle found';
-    if(nd.id === currentId && currentState === 'absent') cls = 'node-circle absent';
-    content += `<circle class="${cls}" cx="${p.x}" cy="${p.y}" r="15"/>`;
-    content += `<text x="${p.x}" y="${p.y+5}">${nd.val}</text>`;
+    let extraStyle = '';
+    if(highlights.activeId === nd.id){
+      extraStyle = 'stroke:#D9A64E; stroke-width:2.6; fill:rgba(217,166,78,0.22);';
+    } else if(highlights.foundIds && highlights.foundIds.includes(nd.id)){
+      cls = 'node-circle found';
+    } else if(highlights.warnIds && highlights.warnIds.includes(nd.id)){
+      extraStyle = 'stroke:#C97B84; stroke-width:2.4; fill:rgba(201,123,132,0.2);';
+    } else if(highlights.pathIds && highlights.pathIds.includes(nd.id)){
+      cls = 'node-circle path';
+    }
+    html += `<circle class="${cls}" style="${extraStyle}" cx="${p.x}" cy="${p.y}" r="15"/>`;
+    html += `<text x="${p.x}" y="${p.y+5}">${nd.val}</text>`;
   });
-  svg.innerHTML = content;
+  svg.innerHTML = html;
 }
 
-bstInit();
+function renderStackFrames(containerId, frames){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  if(!frames || frames.length === 0){
+    el.innerHTML = `<div style="font-family:var(--mono); font-size:12px; color:var(--muted); padding:10px;">სტეკი ცარიელია</div>`;
+    return;
+  }
+  el.innerHTML = frames.map((f, idx)=>{
+    const isTop = idx === frames.length - 1;
+    const cls = f.returning ? 'stack-frame returning' : (isTop ? 'stack-frame active' : 'stack-frame');
+    const varsHtml = Object.entries(f.vars || {}).map(([k,v])=>`<span class="sf-var"><b>${k}</b>=${v}</span>`).join('');
+    const retHtml = f.ret !== undefined ? `<div class="sf-ret">↳ return: <strong>${f.ret}</strong></div>` : '';
+    return `<div class="${cls}">
+      <div class="sf-head"><span>${f.fn}</span><span class="sf-depth">scope #${idx+1}</span></div>
+      <div class="sf-vars">${varsHtml}</div>
+      ${retHtml}
+    </div>`;
+  }).join('');
+}
+
+function renderTraceState(prefix, trace, idx){
+  const st = trace[idx];
+  document.getElementById(`${prefix}-step-badge`).textContent = `ნაბიჯი ${idx+1} / ${trace.length}`;
+  drawTraceSvg(`${prefix}-svg`, st.tree, st.highlights || {});
+  renderStackFrames(`${prefix}-stack`, st.stack);
+  document.getElementById(`${prefix}-code`).textContent = st.code;
+  document.getElementById(`${prefix}-explain`).innerHTML = st.explain;
+  if(st.extra && document.getElementById(`${prefix}-result-bar`)){
+    document.getElementById(`${prefix}-result-bar`).textContent = st.extra;
+  }
+}
+
+/* ============ 1. INSERT TRACE VISUALIZER ============ */
+let insTreeState = buildTreeFromArray([50, 30, 70, 20, 40, 60, 80]);
+let insTrace = [];
+let insIdx = 0;
+
+function insResetTree(){
+  insTreeState = buildTreeFromArray([50, 30, 70, 20, 40, 60, 80]);
+  insTrace = [];
+  insIdx = 0;
+  drawTraceSvg('ins-svg', insTreeState.root);
+  renderStackFrames('ins-stack', []);
+  document.getElementById('ins-step-badge').textContent = 'ნაბიჯი 0 / 0';
+  document.getElementById('ins-code').textContent = 'ხე საწყის მდგომარეობაშია (50, 30, 70, 20, 40, 60, 80)';
+  document.getElementById('ins-explain').innerHTML = 'აირჩიეთ ჩასასმელი <code>key</code> და დააჭირეთ „გაშვებას".';
+}
+
+function insStart(){
+  const key = parseInt(document.getElementById('ins-key').value, 10);
+  if(isNaN(key)) return;
+  const steps = [];
+  const stack = [];
+  const pathIds = [];
+
+  function snap(code, explain, activeId = null, foundIds = []){
+    steps.push({
+      tree: cloneTree(insTreeState.root),
+      stack: JSON.parse(JSON.stringify(stack)),
+      code,
+      explain,
+      highlights: { activeId, pathIds: [...pathIds], foundIds }
+    });
+  }
+
+  function simInsert(node){
+    const nodeLabel = node ? `Node(${node.val})` : 'None';
+    stack.push({ fn: 'insert(root, key)', vars: { root: nodeLabel, key } });
+    if(node) pathIds.push(node.id);
+    snap(`def insert(root=${nodeLabel}, key=${key}):`, `ახალი რეკურსიული სკოუპი: <code>root = ${nodeLabel}</code>, <code>key = ${key}</code>.`, node ? node.id : null);
+
+    if(node === null){
+      const created = { id: insTreeState.nextId++, val: key, left: null, right: null };
+      stack[stack.length-1].returning = true;
+      stack[stack.length-1].ret = `Node(${key})`;
+      snap(`if root is None: return Node(${key})`, `მივაღწიეთ ცარიელ ადგილს (<code>root is None</code>). იქმნება ახალი ფოთოლი <strong>Node(${key})</strong> და ბრუნდება მშობელ სკოუპში.`, null, [created.id]);
+      stack.pop();
+      return created;
+    }
+
+    if(node.val === key){
+      stack[stack.length-1].returning = true;
+      stack[stack.length-1].ret = `Node(${node.val})`;
+      snap(`if root.data == key: return root`, `<code>${node.val} == ${key}</code> — დუბლიკატები არ დაიშვება, ვაბრუნებთ უცვლელ კვანძს.`, node.id, [node.id]);
+      stack.pop();
+      return node;
+    }
+
+    if(key < node.val){
+      snap(`if ${key} < ${node.val}: root.left = insert(root.left, ${key})`, `<code>${key} &lt; ${node.val}</code> → მივდივართ <strong>მარცხნივ</strong>. მიმდინარე სკოუპი იცდის სტეკზე, სანამ <code>insert(root.left, ${key})</code> არ დაბრუნდება.`, node.id);
+      node.left = simInsert(node.left);
+      stack[stack.length-1].vars['root.left'] = `Node(${node.left.val})`;
+      snap(`root.left = Node(${node.left.val})`, `დავბრუნდით <code>Node(${node.val})</code>-ის სკოუპში: <code>root.left</code> განახლდა <strong>Node(${node.left.val})</strong>-ზე.`, node.id, [node.left.id]);
+    } else {
+      snap(`else: root.right = insert(root.right, ${key})`, `<code>${key} &gt; ${node.val}</code> → მივდივართ <strong>მარჯვნივ</strong>. მიმდინარე სკოუპი იცდის სტეკზე.`, node.id);
+      node.right = simInsert(node.right);
+      stack[stack.length-1].vars['root.right'] = `Node(${node.right.val})`;
+      snap(`root.right = Node(${node.right.val})`, `დავბრუნდით <code>Node(${node.val})</code>-ის სკოუპში: <code>root.right</code> განახლდა <strong>Node(${node.right.val})</strong>-ზე.`, node.id, [node.right.id]);
+    }
+
+    stack[stack.length-1].returning = true;
+    stack[stack.length-1].ret = `Node(${node.val})`;
+    snap(`return root  # Node(${node.val})`, `სკოუპი ასრულებს მუშაობას და აბრუნებს <code>Node(${node.val})</code>-ს ზედა დონეზე.`, node.id);
+    stack.pop();
+    return node;
+  }
+
+  insTreeState.root = simInsert(insTreeState.root);
+  steps.push({
+    tree: cloneTree(insTreeState.root),
+    stack: [],
+    code: `# დასრულდა! root = Node(${insTreeState.root.val})`,
+    explain: `ჩასმა დასრულდა. სტეკი სრულად განიტვირთა და ახალი ელემენტი (<strong>${key}</strong>) თავის ადგილზეა.`,
+    highlights: {}
+  });
+
+  insTrace = steps;
+  insIdx = 0;
+  renderTraceState('ins', insTrace, 0);
+}
+
+function insStep(delta){
+  if(!insTrace.length) insStart();
+  const next = insIdx + delta;
+  if(next >= 0 && next < insTrace.length){
+    insIdx = next;
+    renderTraceState('ins', insTrace, insIdx);
+  }
+}
+
+/* ============ 2. SEARCH TRACE VISUALIZER ============ */
+const srchBaseTree = buildTreeFromArray([50, 30, 70, 20, 40, 60, 80]).root;
+let srchTrace = [];
+let srchIdx = 0;
+
+function srchStart(){
+  const key = parseInt(document.getElementById('srch-key').value, 10);
+  if(isNaN(key)) return;
+  const steps = [];
+  const stack = [];
+  const pathIds = [];
+
+  function snap(code, explain, activeId = null, foundIds = [], warnIds = []){
+    steps.push({
+      tree: srchBaseTree,
+      stack: JSON.parse(JSON.stringify(stack)),
+      code,
+      explain,
+      highlights: { activeId, pathIds: [...pathIds], foundIds, warnIds }
+    });
+  }
+
+  function simSearch(node){
+    const label = node ? `Node(${node.val})` : 'None';
+    stack.push({ fn: 'search(root, key)', vars: { root: label, key } });
+    if(node) pathIds.push(node.id);
+    snap(`def search(root=${label}, key=${key}):`, `სტეკზე დაემატა სკოუპი: <code>root = ${label}</code>, <code>key = ${key}</code>.`, node ? node.id : null);
+
+    if(node === null){
+      stack[stack.length-1].returning = true;
+      stack[stack.length-1].ret = 'None';
+      snap(`if root is None: return None`, `<code>root is None</code> — მივედით ხის ბოლომდე, <strong>${key}</strong> ვერ მოიძებნა. ბრუნდება <code>None</code>.`);
+      stack.pop();
+      return 'None';
+    }
+    if(node.val === key){
+      stack[stack.length-1].returning = true;
+      stack[stack.length-1].ret = `Node(${node.val})`;
+      snap(`if root.data == key: return root`, `ნაპოვნია! <code>${node.val} == ${key}</code>. ეს სკოუპი აბრუნებს <strong>Node(${node.val})</strong>-ს.`, node.id, [node.id]);
+      stack.pop();
+      return `Node(${node.val})`;
+    }
+
+    let res;
+    if(key < node.val){
+      snap(`if ${key} < ${node.val}: return search(root.left, ${key})`, `<code>${key} &lt; ${node.val}</code> → მარჯვენა ქვეხე სრულად გამოირიცხა. ვიძახებთ <code>search(root.left, ${key})</code>.`, node.id);
+      res = simSearch(node.left);
+    } else {
+      snap(`return search(root.right, ${key})`, `<code>${key} &gt; ${node.val}</code> → მარცხენა ქვეხე სრულად გამოირიცხა. ვიძახებთ <code>search(root.right, ${key})</code>.`, node.id);
+      res = simSearch(node.right);
+    }
+
+    stack[stack.length-1].returning = true;
+    stack[stack.length-1].ret = res;
+    snap(`return ${res}`, `<code>Node(${node.val})</code>-ის სკოუპი პირდაპირ გადასცემს მიღებულ შედეგს (<strong>${res}</strong>) ზედა სკოუპს.`, node.id, res !== 'None' ? [node.id] : [], res === 'None' ? [node.id] : []);
+    stack.pop();
+    return res;
+  }
+
+  const finalRes = simSearch(srchBaseTree);
+  steps.push({
+    tree: srchBaseTree,
+    stack: [],
+    code: `# საბოლოო შედეგი: ${finalRes}`,
+    explain: `ძებნა დასრულდა. საწყისმა გამოძახებამ მიიღო: <strong>${finalRes}</strong>.`,
+    highlights: {}
+  });
+  srchTrace = steps;
+  srchIdx = 0;
+  renderTraceState('srch', srchTrace, 0);
+}
+
+function srchStep(delta){
+  if(!srchTrace.length) srchStart();
+  const next = srchIdx + delta;
+  if(next >= 0 && next < srchTrace.length){
+    srchIdx = next;
+    renderTraceState('srch', srchTrace, srchIdx);
+  }
+}
+
+/* ============ 3. DELETE TRACE VISUALIZER ============ */
+let delTreeState = buildTreeFromArray([50, 30, 70, 20, 40, 80, 35, 45]);
+let delTrace = [];
+let delIdx = 0;
+
+function delResetTree(){
+  delTreeState = buildTreeFromArray([50, 30, 70, 20, 40, 80, 35, 45]);
+  delTrace = [];
+  delIdx = 0;
+  drawTraceSvg('del-svg', delTreeState.root);
+  renderStackFrames('del-stack', []);
+  document.getElementById('del-step-badge').textContent = 'ნაბიჯი 0 / 0';
+  document.getElementById('del-code').textContent = 'საწყისი ხე: 50, 30, 70, 20, 40, 80, 35, 45';
+  document.getElementById('del-explain').innerHTML = 'სცადეთ წაშალოთ <code>20</code> (0 შვილი), <code>70</code> (1 შვილი), ან <code>30</code> (2 შვილი — successor იქნება <code>35</code>).';
+}
+
+function delStart(){
+  const key = parseInt(document.getElementById('del-key').value, 10);
+  if(isNaN(key)) return;
+  const steps = [];
+  const stack = [];
+  const pathIds = [];
+
+  function snap(code, explain, activeId = null, foundIds = [], warnIds = []){
+    steps.push({
+      tree: cloneTree(delTreeState.root),
+      stack: JSON.parse(JSON.stringify(stack)),
+      code,
+      explain,
+      highlights: { activeId, pathIds: [...pathIds], foundIds, warnIds }
+    });
+  }
+
+  function simGetSuccessor(node){
+    stack.push({ fn: 'get_successor(root)', vars: { root: `Node(${node.val})`, curr: `Node(${node.right.val})` } });
+    let curr = node.right;
+    snap(`curr = root.right  # Node(${curr.val})`, `ვეძებთ <strong>inorder successor</strong>-ს <code>Node(${node.val})</code>-ის მარჯვენა ქვეხეში. ვიწყებთ <code>curr = Node(${curr.val})</code>-დან.`, curr.id);
+    while(curr && curr.left){
+      curr = curr.left;
+      stack[stack.length-1].vars.curr = `Node(${curr.val})`;
+      snap(`while curr and curr.left: curr = curr.left`, `მივდივართ უკიდურესად მარცხნივ: <code>curr = Node(${curr.val})</code>.`, curr.id);
+    }
+    stack[stack.length-1].returning = true;
+    stack[stack.length-1].ret = `Node(${curr.val})`;
+    snap(`return curr  # Node(${curr.val})`, `ნაპოვნია successor: <strong>Node(${curr.val})</strong> (მას მარცხენა შვილი აღარ ჰყავს).`, curr.id, [curr.id]);
+    stack.pop();
+    return curr;
+  }
+
+  function simDelete(node, k){
+    const label = node ? `Node(${node.val})` : 'None';
+    stack.push({ fn: 'delete_node(root, key)', vars: { root: label, key: k } });
+    if(node) pathIds.push(node.id);
+    snap(`def delete_node(root=${label}, key=${k}):`, `ახალი სკოუპი: <code>root = ${label}</code>, <code>key = ${k}</code>.`, node ? node.id : null);
+
+    if(node === null){
+      stack[stack.length-1].returning = true;
+      stack[stack.length-1].ret = 'None';
+      snap(`if root is None: return root`, `<code>${k}</code> ხეში არ მოიძებნა — ბრუნდება <code>None</code>.`);
+      stack.pop();
+      return null;
+    }
+
+    if(node.val > k){
+      snap(`if root.data > key: root.left = delete_node(root.left, ${k})`, `<code>${node.val} &gt; ${k}</code> → ვეძებთ მარცხენა ქვეხეში.`, node.id);
+      node.left = simDelete(node.left, k);
+      stack[stack.length-1].vars['root.left'] = node.left ? `Node(${node.left.val})` : 'None';
+      snap(`root.left = ${node.left ? 'Node('+node.left.val+')' : 'None'}`, `დავბრუნდით <code>Node(${node.val})</code>-ის სკოუპში და განვაახლეთ <code>root.left</code>.`, node.id);
+    } else if(node.val < k){
+      snap(`elif root.data < key: root.right = delete_node(root.right, ${k})`, `<code>${node.val} &lt; ${k}</code> → ვეძებთ მარჯვენა ქვეხეში.`, node.id);
+      node.right = simDelete(node.right, k);
+      stack[stack.length-1].vars['root.right'] = node.right ? `Node(${node.right.val})` : 'None';
+      snap(`root.right = ${node.right ? 'Node('+node.right.val+')' : 'None'}`, `დავბრუნდით <code>Node(${node.val})</code>-ის სკოუპში და განვაახლეთ <code>root.right</code>.`, node.id);
+    } else {
+      snap(`# ვიპოვეთ წასაშლელი კვანძი: Node(${node.val})`, `<code>root.data == ${k}</code>! ვამოწმებთ შვილების რაოდენობას.`, null, [], [node.id]);
+      if(node.left === null){
+        const retNode = node.right;
+        const retLbl = retNode ? `Node(${retNode.val})` : 'None';
+        stack[stack.length-1].returning = true;
+        stack[stack.length-1].ret = retLbl;
+        snap(`if root.left is None: return root.right  # ${retLbl}`, `მარცხენა შვილი არ აქვს (შემთხვევა 1 ან 2). ვაბრუნებთ <strong>${retLbl}</strong>-ს მშობელ კვანძთან მისაბმელად.`, null, retNode ? [retNode.id] : [], [node.id]);
+        stack.pop();
+        return retNode;
+      }
+      if(node.right === null){
+        const retNode = node.left;
+        const retLbl = `Node(${retNode.val})`;
+        stack[stack.length-1].returning = true;
+        stack[stack.length-1].ret = retLbl;
+        snap(`if root.right is None: return root.left  # ${retLbl}`, `მხოლოდ მარცხენა შვილი ჰყავს (შემთხვევა 2). ვაბრუნებთ <strong>${retLbl}</strong>-ს.`, null, [retNode.id], [node.id]);
+        stack.pop();
+        return retNode;
+      }
+
+      // Case 3: 2 children
+      snap(`succ = get_successor(root)`, `<strong>შემთხვევა 3 (ორი შვილი):</strong> ვიძახებთ <code>get_successor(Node(${node.val}))</code>-ს.`, null, [], [node.id]);
+      const succ = simGetSuccessor(node);
+      const oldVal = node.val;
+      node.val = succ.val;
+      stack[stack.length-1].vars.succ = `Node(${succ.val})`;
+      stack[stack.length-1].vars.root = `Node(${node.val})`;
+      snap(`root.data = succ.data  # ${oldVal} → ${succ.val}`, `კვანძის მნიშვნელობა <code>${oldVal}</code> შეიცვალა successor-ის მნიშვნელობით (<strong>${succ.val}</strong>). ახლა მარჯვენა ქვეხიდან უნდა წავშალოთ დუბლირებული <code>${succ.val}</code>.`, node.id, [node.id]);
+      node.right = simDelete(node.right, succ.val);
+      stack[stack.length-1].vars['root.right'] = node.right ? `Node(${node.right.val})` : 'None';
+      snap(`root.right = delete_node(root.right, ${succ.val})`, `საწყისი successor (<code>${succ.val}</code>) წაიშალა მარჯვენა ქვეხიდან და <code>root.right</code> განახლდა.`, node.id);
+    }
+
+    stack[stack.length-1].returning = true;
+    stack[stack.length-1].ret = `Node(${node.val})`;
+    snap(`return root  # Node(${node.val})`, `სკოუპი აბრუნებს <code>Node(${node.val})</code>-ს.`, node.id);
+    stack.pop();
+    return node;
+  }
+
+  delTreeState.root = simDelete(delTreeState.root, key);
+  steps.push({
+    tree: cloneTree(delTreeState.root),
+    stack: [],
+    code: `# წაშლა დასრულდა!`,
+    explain: `<code>${key}</code>-ის წაშლის ოპერაცია დასრულდა და BST-ის თვისება შენარჩუნებულია.`,
+    highlights: {}
+  });
+
+  delTrace = steps;
+  delIdx = 0;
+  renderTraceState('del', delTrace, 0);
+}
+
+function delStep(delta){
+  if(!delTrace.length) delStart();
+  const next = delIdx + delta;
+  if(next >= 0 && next < delTrace.length){
+    delIdx = next;
+    renderTraceState('del', delTrace, delIdx);
+  }
+}
+
+/* ============ 4. TREE SORT VISUALIZER ============ */
+let tsTrace = [];
+let tsIdx = 0;
+
+function tsStart(){
+  const raw = document.getElementById('ts-arr').value;
+  const arr = raw.split(',').map(s=>parseInt(s.trim(),10)).filter(x=>!isNaN(x)).slice(0, 9);
+  if(!arr.length) return;
+  const steps = [];
+  const stack = [{ fn: 'tree_sort(arr)', vars: { arr: `[${arr.join(', ')}]`, root: 'None' } }];
+  let root = null;
+  let nextId = 1;
+  const result = [];
+
+  function snap(code, explain, activeId = null, foundIds = []){
+    steps.push({
+      tree: cloneTree(root),
+      stack: JSON.parse(JSON.stringify(stack)),
+      code,
+      explain,
+      extra: `result = [${result.join(', ')}]`,
+      highlights: { activeId, foundIds }
+    });
+  }
+
+  snap(`root = None`, `<strong>ფაზა 1:</strong> ვიწყებთ ცარიელი ხით (<code>root = None</code>) და თანმიმდევრულად ჩავსვამთ <code>arr</code>-ის ელემენტებს.`);
+
+  function insSim(nd, v){
+    if(!nd){
+      const created = { id: nextId++, val: v, left: null, right: null };
+      return created;
+    }
+    if(v < nd.val) nd.left = insSim(nd.left, v);
+    else if(v > nd.val) nd.right = insSim(nd.right, v);
+    return nd;
+  }
+
+  arr.forEach(v => {
+    root = insSim(root, v);
+    stack[0].vars.value = v;
+    stack[0].vars.root = `Node(${root.val})`;
+    snap(`root = insert(root, ${v})`, `ჩაისვა <strong>${v}</strong>. BST ეტაპობრივად იგება.`);
+  });
+
+  delete stack[0].vars.value;
+  stack[0].vars.result = '[]';
+  snap(`result = []; inorder(root, result)`, `<strong>ფაზა 2:</strong> ხე აგებულია! ახლა ვიძახებთ რეკურსიულ <code>inorder(root, result)</code>-ს.`);
+
+  function inorderSim(nd){
+    const lbl = nd ? `Node(${nd.val})` : 'None';
+    stack.push({ fn: 'inorder(root, result)', vars: { root: lbl, result: `[${result.join(',')}]` } });
+    snap(`def inorder(root=${lbl}, result):`, `ახალი <code>inorder</code> სკოუპი: <code>root = ${lbl}</code>.`, nd ? nd.id : null);
+
+    if(nd !== null){
+      snap(`inorder(root.left, result)`, `ჯერ გადავდივართ <code>Node(${nd.val})</code>-ის <strong>მარცხენა</strong> ქვეხეში.`, nd.id);
+      inorderSim(nd.left);
+
+      result.push(nd.val);
+      stack[stack.length-1].vars.result = `[${result.join(',')}]`;
+      stack[0].vars.result = `[${result.join(',')}]`;
+      snap(`result.append(${nd.val})`, `მარცხენა ქვეხე დასრულდა — ვამატებთ <strong>${nd.val}</strong>-ს <code>result</code> სიაში!`, nd.id, [nd.id]);
+
+      snap(`inorder(root.right, result)`, `ახლა გადავდივართ <code>Node(${nd.val})</code>-ის <strong>მარჯვენა</strong> ქვეხეში.`, nd.id);
+      inorderSim(nd.right);
+    } else {
+      snap(`if root is not None:  # False (None)`, `ბაზისური შემთხვევა: <code>root is None</code> — სკოუპი სრულდება.`);
+    }
+    stack.pop();
+  }
+
+  inorderSim(root);
+  stack[0].returning = true;
+  stack[0].ret = `[${result.join(', ')}]`;
+  snap(`return result  # [${result.join(', ')}]`, `<code>tree_sort</code> აბრუნებს დალაგებულ მასივს: <strong>[${result.join(', ')}]</strong>.`);
+
+  tsTrace = steps;
+  tsIdx = 0;
+  renderTraceState('ts', tsTrace, 0);
+}
+
+function tsStep(delta){
+  if(!tsTrace.length) tsStart();
+  const next = tsIdx + delta;
+  if(next >= 0 && next < tsTrace.length){
+    tsIdx = next;
+    renderTraceState('ts', tsTrace, tsIdx);
+  }
+}
+
+/* ============ 5. EXERCISE 1: RANGE SUM OF BST ============ */
+const exBaseTree = buildTreeFromArray([40, 20, 60, 10, 30, 50, 70]).root;
+let rsTrace = [];
+let rsIdx = 0;
+
+function rsStart(){
+  const low = parseInt(document.getElementById('rs-low').value, 10);
+  const high = parseInt(document.getElementById('rs-high').value, 10);
+  if(isNaN(low) || isNaN(high)) return;
+  const steps = [];
+  const stack = [];
+  const includedIds = [];
+
+  function snap(code, explain, activeId = null, warnIds = []){
+    steps.push({
+      tree: exBaseTree,
+      stack: JSON.parse(JSON.stringify(stack)),
+      code,
+      explain,
+      highlights: { activeId, foundIds: [...includedIds], warnIds }
+    });
+  }
+
+  function simRs(nd){
+    const lbl = nd ? `Node(${nd.val})` : 'None';
+    stack.push({ fn: 'range_sum_bst(root, low, high)', vars: { root: lbl, low, high } });
+    snap(`def range_sum_bst(root=${lbl}, low=${low}, high=${high}):`, `ახალი სკოუპი: <code>root = ${lbl}</code>, დიაპაზონი <code>[${low}, ${high}]</code>.`, nd ? nd.id : null);
+
+    if(!nd){
+      stack[stack.length-1].returning = true;
+      stack[stack.length-1].ret = 0;
+      snap(`if root is None: return 0`, `<code>root is None</code> → ბრუნდება <code>0</code>.`);
+      stack.pop();
+      return 0;
+    }
+    if(nd.val < low){
+      snap(`if ${nd.val} < ${low}: return range_sum_bst(root.right, ${low}, ${high})`, `<code>${nd.val} &lt; ${low}</code> — მთელი მარცხენა ქვეხე დიაპაზონზე ნაკლებია და იჭრება! მივდივართ მხოლოდ მარჯვნივ.`, null, [nd.id]);
+      const r = simRs(nd.right);
+      stack[stack.length-1].returning = true;
+      stack[stack.length-1].ret = r;
+      snap(`return ${r}`, `<code>Node(${nd.val})</code>-ის სკოუპი აბრუნებს <strong>${r}</strong>-ს.`);
+      stack.pop();
+      return r;
+    }
+    if(nd.val > high){
+      snap(`if ${nd.val} > ${high}: return range_sum_bst(root.left, ${low}, ${high})`, `<code>${nd.val} &gt; ${high}</code> — მთელი მარჯვენა ქვეხე დიაპაზონზე მეტია და იჭრება! მივდივართ მხოლოდ მარცხნივ.`, null, [nd.id]);
+      const l = simRs(nd.left);
+      stack[stack.length-1].returning = true;
+      stack[stack.length-1].ret = l;
+      snap(`return ${l}`, `<code>Node(${nd.val})</code>-ის სკოუპი აბრუნებს <strong>${l}</strong>-ს.`);
+      stack.pop();
+      return l;
+    }
+
+    includedIds.push(nd.id);
+    snap(`# ${low} <= ${nd.val} <= ${high} — კვანძი დიაპაზონშია!`, `<strong>${nd.val}</strong> ხვდება <code>[${low}, ${high}]</code> შუალედში. ვაჯამებთ <code>${nd.val} + left + right</code>.`, nd.id);
+    const l = simRs(nd.left);
+    stack[stack.length-1].vars.left_sum = l;
+    const r = simRs(nd.right);
+    stack[stack.length-1].vars.right_sum = r;
+    const total = nd.val + l + r;
+    stack[stack.length-1].returning = true;
+    stack[stack.length-1].ret = `${nd.val} + ${l} + ${r} = ${total}`;
+    snap(`return ${nd.val} + ${l} + ${r}  # ${total}`, `<code>Node(${nd.val})</code>-ის სკოუპი აჯამებს და აბრუნებს <strong>${total}</strong>-ს.`, nd.id);
+    stack.pop();
+    return total;
+  }
+
+  const ans = simRs(exBaseTree);
+  steps.push({
+    tree: exBaseTree,
+    stack: [],
+    code: `# საბოლოო ჯამი = ${ans}`,
+    explain: `დიაპაზონში <code>[${low}, ${high}]</code> მოხვედრილი კვანძების ჯამია: <strong>${ans}</strong>.`,
+    highlights: { foundIds: includedIds }
+  });
+  rsTrace = steps;
+  rsIdx = 0;
+  renderTraceState('rs', rsTrace, 0);
+}
+
+function rsStep(delta){
+  if(!rsTrace.length) rsStart();
+  const next = rsIdx + delta;
+  if(next >= 0 && next < rsTrace.length){
+    rsIdx = next;
+    renderTraceState('rs', rsTrace, rsIdx);
+  }
+}
+
+/* ============ 6. EXERCISE 2: KTH SMALLEST ============ */
+let kthTrace = [];
+let kthIdx = 0;
+
+function kthStart(){
+  const k = parseInt(document.getElementById('kth-k').value, 10);
+  if(isNaN(k) || k < 1) return;
+  const steps = [];
+  const stack = [];
+  let curr = exBaseTree;
+  let count = 0;
+  const poppedIds = [];
+
+  function snap(code, explain, activeId = null, foundIds = []){
+    steps.push({
+      tree: exBaseTree,
+      stack: [{
+        fn: 'kth_smallest(root, k)',
+        vars: {
+          k,
+          count,
+          curr: curr ? `Node(${curr.val})` : 'None',
+          stack: `[${stack.map(n=>n.val).join(', ')}]`
+        },
+        returning: foundIds.length > 0,
+        ret: foundIds.length > 0 ? curr.val : undefined
+      }],
+      code,
+      explain,
+      highlights: { activeId, pathIds: stack.map(n=>n.id), foundIds }
+    });
+  }
+
+  snap(`stack = []; curr = Node(40); count = 0`, `საწყისი მდგომარეობა: <code>curr = Node(40)</code>, <code>count = 0</code>, <code>stack = []</code>.`, curr.id);
+
+  while(stack.length || curr){
+    while(curr){
+      stack.push(curr);
+      snap(`stack.append(Node(${curr.val})); curr = curr.left`, `ვამატებთ <code>Node(${curr.val})</code>-ს სტეკში და გადავდივართ მარცხნივ.`, curr.id);
+      curr = curr.left;
+    }
+    curr = stack.pop();
+    poppedIds.push(curr.id);
+    count += 1;
+    snap(`curr = stack.pop() # Node(${curr.val}); count = ${count}`, `სტეკიდან ამოვიღეთ <strong>Node(${curr.val})</strong>. ეს არის რიგით <strong>${count}</strong>-ე უმცირესი ელემენტი.`, curr.id);
+
+    if(count === k){
+      snap(`if count == k (${count} == ${k}): return ${curr.val}`, `ნაპოვნია! <code>count == ${k}</code> — ფუნქცია დაუყოვნებლივ აბრუნებს <strong>${curr.val}</strong>-ს (დანარჩენ ხეს აღარ ვამოწმებთ).`, null, [curr.id]);
+      break;
+    }
+    curr = curr.right;
+    snap(`curr = curr.right  # ${curr ? 'Node('+curr.val+')' : 'None'}`, `<code>count != ${k}</code>, გადავდივართ მარჯვენა შვილზე: <code>curr = ${curr ? 'Node('+curr.val+')' : 'None'}</code>.`, curr ? curr.id : null);
+  }
+
+  kthTrace = steps;
+  kthIdx = 0;
+  renderTraceState('kth', kthTrace, 0);
+}
+
+function kthStep(delta){
+  if(!kthTrace.length) kthStart();
+  const next = kthIdx + delta;
+  if(next >= 0 && next < kthTrace.length){
+    kthIdx = next;
+    renderTraceState('kth', kthTrace, kthIdx);
+  }
+}
+
+/* ============ 7. EXERCISE 3: RECOVER BST ============ */
+let recTrace = [];
+let recIdx = 0;
+
+function recStart(){
+  const preset = document.getElementById('rec-preset').value;
+  const tree = buildTreeFromArray([40, 20, 60, 10, 30, 50, 70]).root;
+  // Swap two nodes to corrupt BST
+  if(preset === 'far'){
+    tree.left.right.val = 70; // 30 -> 70
+    tree.right.right.val = 30; // 70 -> 30
+  } else {
+    tree.val = 50; // 40 -> 50
+    tree.right.left.val = 40; // 50 -> 40
+  }
+
+  const steps = [];
+  const stack = [];
+  let curr = tree;
+  let prev = null;
+  let first = null;
+  let second = null;
+
+  function snap(code, explain, activeId = null, warnIds = [], foundIds = []){
+    steps.push({
+      tree: cloneTree(tree),
+      stack: [{
+        fn: 'recover_tree(root)',
+        vars: {
+          curr: curr ? `Node(${curr.val})` : 'None',
+          prev: prev ? `Node(${prev.val})` : 'None',
+          first: first ? `Node(${first.val})` : 'None',
+          second: second ? `Node(${second.val})` : 'None',
+          stack: `[${stack.map(n=>n.val).join(', ')}]`
+        }
+      }],
+      code,
+      explain,
+      highlights: { activeId, warnIds, foundIds }
+    });
+  }
+
+  snap(`first = second = prev = None`, `ვიწყებთ Inorder შემოვლას დაზიანებულ BST-ზე. ვაკვირდებით, სად დაირღვევა წესი <code>prev.data &lt; curr.data</code>.`);
+
+  while(stack.length || curr){
+    while(curr){
+      stack.push(curr);
+      curr = curr.left;
+    }
+    curr = stack.pop();
+    const warns = [];
+    if(first) warns.push(first.id);
+    if(second) warns.push(second.id);
+
+    if(prev && prev.val > curr.val){
+      if(first === null) first = prev;
+      second = curr;
+      warns.push(first.id, second.id);
+      snap(`if prev.data > curr.data (${prev.val} > ${curr.val}):`, `<strong>დარღვევა!</strong> <code>prev (${prev.val}) &gt; curr (${curr.val})</code>. განახლდა: <code>first = Node(${first.val})</code>, <code>second = Node(${second.val})</code>.`, curr.id, warns);
+    } else {
+      snap(`curr = stack.pop() # Node(${curr.val})`, `ვამოწმებთ <code>Node(${curr.val})</code>-ს (${prev ? 'prev=' + prev.val + ' < ' + curr.val + ' (OK)' : 'პირველი კვანძი'}).`, curr.id, warns);
+    }
+    prev = curr;
+    curr = curr.right;
+  }
+
+  const tmp = first.val;
+  first.val = second.val;
+  second.val = tmp;
+  snap(`first.data, second.data = second.data, first.data`, `<strong>გამოსწორებულია!</strong> ადგილები გაეცვალა <code>first</code>-სა და <code>second</code>-ს — BST კვლავ ვალიდურია.`, null, [], [first.id, second.id]);
+
+  recTrace = steps;
+  recIdx = 0;
+  renderTraceState('rec', recTrace, 0);
+}
+
+function recStep(delta){
+  if(!recTrace.length) recStart();
+  const next = recIdx + delta;
+  if(next >= 0 && next < recTrace.length){
+    recIdx = next;
+    renderTraceState('rec', recTrace, recIdx);
+  }
+}
+
+/* INITIALIZE MAIN SECTION VISUALIZERS ON LOAD */
+insResetTree();
+srchStart();
+delResetTree();
+tsStart();
 </script>
 </body>
 </html>
