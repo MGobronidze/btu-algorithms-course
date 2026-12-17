@@ -1,0 +1,199 @@
+# დავალებები: კოდის მუშაობის ნაბიჯ-ნაბიჯ აღწერა
+
+**პირობა:** თითოეულ დავალებაში მოცემულია შემომავალი მონაცემები. აღწერეთ ნაბიჯ-ნაბიჯ, რას გააკეთებს შესაბამისი კოდი ამ მონაცემებისთვის, და მიუთითეთ საბოლოო შედეგი.
+
+---
+
+### 1. ციკლის აღმოჩენა ბმულ სიაში (`detect_loop`)
+
+მოცემულია ბმული სია, სადაც კვანძებია A(3), B(7), C(12), D(18), E(25), F(30). კავშირები: A → B → C → D → E → F, ხოლო F.next = D.
+
+ა) აღწერეთ, როგორ შეივსება `visited` სიმრავლე ციკლის თითოეულ იტერაციაზე.
+ბ) რომელ კვანძზე და რომელ იტერაციაზე დაბრუნდება `True`?
+გ) რას დააბრუნებს ფუნქცია, თუ F.next = None?
+
+---
+
+### 2. დალაგებული ბმული სიების გაერთიანება (`merge_sorted_lists`)
+
+a: 2 → 6 → 11 → 15, b: 1 → 7 → 8.
+
+ა) ჩამოწერეთ რეკურსიული გამოძახებების თანმიმდევრობა (თითოეულ გამოძახებაში რა მნიშვნელობებს შეადარებს კოდი და რომელ კვანძს აირჩევს).
+ბ) რომელ გამოძახებაზე შეწყდება რეკურსია და რა დაბრუნდება ბაზისურ შემთხვევაში?
+
+---
+
+### 3. ბმული სიის შებრუნება (`reverse_list`)
+
+head: 7 → 14 → 21 → 28 → 35.
+
+ა) შეადგინეთ ცხრილი, რომელშიც თითოეული იტერაციის შემდეგ ჩანს `prev`, `curr` და `next_node`.
+ბ) რა მნიშვნელობა ექნება `curr.next`-ს თითოეულ იტერაციაზე მე-2 ხაზის შესრულების შემდეგ?
+გ) რას დააბრუნებს ფუნქცია და როგორი იქნება სია შებრუნების შემდეგ?
+
+---
+
+### 4. გზა ფესვიდან ფოთლამდე მოცემული ჯამით (`has_path_sum`)
+
+ორობითი ხე:
+
+          7
+        /   \
+       3     9
+      / \   / \
+     2   8 10   5
+    /            \
+   4              1
+
+
+ა) `target_sum = 22`. აღწერეთ რეკურსიული გამოძახებები `remaining`-ის მნიშვნელობებით. რომელ ფოთოლზე დაბრუნდება `True`?
+ბ) `target_sum = 21`. ფესვიდან მარჯვენა ქვეხეში არის გზა 7 → 9 → 5, რომლის ჯამიც 21-ია. რატომ მაინც არ დააბრუნებს კოდი `True`-ს? რომელი პირობა არ სრულდება?
+გ) რას დააბრუნებს ფუნქცია `target_sum = 30`-ისთვის?
+
+---
+
+### 5. მაქს ჰიპიფიკაცია (`MaxHeapify`)
+
+მასივი: `arr = [20, 6, 18, 12, 9, 15, 7, 10, 4, 5]`, `heapSize = 10`. გამოძახება: `MaxHeapify(1)`. (დავუშვათ `lChild(i) = 2i + 1`, `rChild(i) = 2i + 2`.)
+
+ა) თითოეულ რეკურსიულ გამოძახებაზე ჩამოწერეთ `i`, `l`, `r`, `largest` და მასივში ჩატარებული გაცვლა, თუ ასეთი არის.
+ბ) როგორი იქნება მასივი ბოლო გამოძახების შემდეგ?
+გ) რამდენჯერ გამოიძახება `MaxHeapify` სულ და რატომ ჩერდება რეკურსია?
+
+---
+
+### 6. მაქსიმალური ელემენტის წაშლა ჰიპიდან (`removeMax`)
+
+მაქს-ჰიპი: `arr = [60, 45, 50, 30, 25, 40, 20]`, `heapSize = 7`.
+
+ა) რას დააბრუნებს `removeMax()` და როგორი იქნება `arr` და `heapSize` `MaxHeapify(0)`-ის გამოძახებამდე?
+ბ) აღწერეთ `MaxHeapify(0)`-ის მუშაობა ნაბიჯ-ნაბიჯ.
+გ) რა მდგომარეობაში იქნება ჰიპი ოპერაციის დასრულების შემდეგ (`heapSize` და ჰიპის შემადგენელი ელემენტები)?
+დ) რას დააბრუნებს `removeMax()` ჰიპზე, რომლის `heapSize = 1`, და რას დააბრუნებს ცარიელ ჰიპზე?
+
+---
+
+### 7. ელემენტის დამატება ორობით ძებნის ხეში (`insert`)
+
+თავიდან `root = None`. თანმიმდევრულად ვიძახებთ `root = insert(root, key)` შემდეგი გასაღებებისთვის: `40, 25, 60, 15, 30, 50, 70, 25, 28`.
+
+ა) თითოეული გასაღებისთვის აღწერეთ, რომელი კვანძების გავლით მიაღწევს კოდი საბოლოო ადგილს და რომელი კვანძის რომელ მაჩვენებელზე მიემაგრება ახალი კვანძი.
+ბ) რა მოხდება მეორე `25`-ის დამატებისას (მერვე გამოძახება)?
+გ) დახაზეთ ან აღწერეთ საბოლოო ხე.
+
+---
+
+### 8. ძებნა ორობით ძებნის ხეში (`search`)
+
+გამოიყენეთ მე-7 დავალებაში აგებული ხე.
+
+ა) აღწერეთ, როგორ შესრულდება `search(root, 50)`. ჩამოწერეთ ყველა რეკურსიული გამოძახება და დაბრუნებული შედეგი.
+ბ) აღწერეთ, როგორ შესრულდება `search(root, 65)`: რომელ კვანძამდე მივა კოდი და რას დააბრუნებს?
+გ) რა განსხვავებაა დაბრუნებულ მნიშვნელობას შორის ა) და ბ) შემთხვევებში?
+
+---
+
+### 9. დალაგება ორობითი ძებნის ხით (`tree_sort`)
+
+`arr = [12, 5, 18, 2, 9, 21, 9, 15]`.
+
+ა) ეტაპობრივად ააგეთ ხე `insert`-ის გამოყენებით.
+ბ) აღწერეთ, რა თანმიმდევრობით ეწვევა კვანძებს `inorder` და როგორ შეივსება `result`.
+გ) რას დააბრუნებს `tree_sort(arr)`? რატომ განსხვავდება შედეგის სიგრძე შემავალი მასივის სიგრძისგან?
+დ) რა შედეგს მივიღებდით, თუ შემავალი მასივი უკვე დალაგებული იქნებოდა (მაგ. `[3, 6, 9, 12, 15]`)? როგორი იქნებოდა ხის ფორმა?
+
+
+
+ბმული სიის შებრუნება
+def reverse_list(head: "Node") -> "Node":
+    prev = None
+    curr = head
+    while curr is not None:
+        next_node = curr.next   # 1. შევინახოთ შემდეგი, სანამ არ დავკარგავთ მასზე წვდომას
+        curr.next = prev        # 2. მიმართულების შებრუნება
+        prev = curr              # 3. მაჩვენებლების წინ წაწევა
+        curr = next_node
+    return prev   # prev არის ახალი head
+
+მოცემული ორობითი ხისა და გადაწოდებული რიცხვისთვის დავადგინოთ არსებობს თუ არა ფესვიდან ფოთლამდე გზა, რომლის სიგრძის ჯამი ტოლია target_sum-ს
+def has_path_sum(root: "Node", target_sum: int) -> bool:
+    if root is None:
+        return False
+
+    remaining = target_sum - root.data
+
+    # თუ ფოთოლს მივაღწიეთ და ჯამი ზუსტად ამოიწურა — ვიპოვეთ
+    if remaining == 0 and root.left is None and root.right is None:
+        return True
+
+    left = has_path_sum(root.left, remaining) if root.left else False
+    right = has_path_sum(root.right, remaining) if root.right else False
+    return left or right
+
+მაქს ჰიპიფიკაცია
+def MaxHeapify(self, i: int) -> None:
+    l = self.lChild(i)
+    r = self.rChild(i)
+    largest = i
+
+    if l < self.heapSize and self.arr[l] > self.arr[i]:
+        largest = l
+    if r < self.heapSize and self.arr[r] > self.arr[largest]:
+        largest = r
+
+    if largest != i:
+        self.arr[i], self.arr[largest] = self.arr[largest], self.arr[i]
+        self.MaxHeapify(largest)
+
+ჰიპიდან მაქსიმალური ელემენტის წაშლა
+def removeMax(self):
+    if self.heapSize <= 0:
+        return None
+    if self.heapSize == 1:
+        self.heapSize -= 1
+        return self.arr[0]
+
+    root = self.arr[0]
+    self.arr[0] = self.arr[self.heapSize - 1]  
+    self.heapSize -= 1
+    self.MaxHeapify(0)                        
+    return root
+
+ორობით ძებნის ხეში დამატება
+def insert(root: "Node", key) -> "Node":
+    if root is None:
+        return Node(key)
+    if root.data == key:
+        return root                          # დუბლიკატები არ დაიშვება
+    if key < root.data:
+        root.left = insert(root.left, key)
+    else:
+        root.right = insert(root.right, key)
+    return root
+
+ორობით ძებნის ხეში ძებნა
+def search(root: "Node", key):
+    if root is None or root.data == key:
+        return root
+    if key < root.data:
+        return search(root.left, key)
+    return search(root.right, key)
+
+დალაგება ორობითი ძებნის ხის გამოყენებით
+def inorder(root: "Node", result: list) -> None:
+    if root is not None:
+        inorder(root.left, result)
+        result.append(root.data)
+        inorder(root.right, result)
+
+def tree_sort(arr: list) -> list:
+    root = None
+    for value in arr:
+        root = insert(root, value)
+
+    result = []
+    inorder(root, result)
+    return result
+
+
+    
