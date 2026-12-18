@@ -334,4 +334,3 @@ def delete_node(root: "Node", key) -> "Node":
         root.right = delete_node(root.right, succ.data)
 
     return root
-
