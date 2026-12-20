@@ -367,3 +367,81 @@ def isBstUtil(node, min_val, max_val):
 
 def isBST(root):
     return isBstUtil(root, float('-inf'), float('inf'))
+
+
+# AVL ხეში ელემენტის ჩასმა
+class Node:
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+        self.height = 1  
+
+
+def height(node):
+    if not node:
+        return 0
+    return node.height
+
+
+def get_balance(node):
+    if not node:
+        return 0
+    return height(node.left) - height(node.right)
+
+
+def right_rotate(z):
+    y = z.left
+    T3 = y.right
+
+    y.right = z
+    z.left = T3
+
+    z.height = 1 + max(height(z.left), height(z.right))
+    y.height = 1 + max(height(y.left), height(y.right))
+
+    return y
+
+
+def left_rotate(z):
+    y = z.right
+    T2 = y.left
+
+    y.left = z
+    z.right = T2
+
+    z.height = 1 + max(height(z.left), height(z.right))
+    y.height = 1 + max(height(y.left), height(y.right))
+
+    return y
+
+def insert(node, key):
+    if not node:
+        return Node(key)
+
+    if key < node.key:
+        node.left = insert(node.left, key)
+    elif key > node.key:
+        node.right = insert(node.right, key)
+    else:
+        return node
+
+    node.height = 1 + max(height(node.left), height(node.right))
+
+    balance = get_balance(node)
+
+    if balance > 1 and key < node.left.key:
+        return right_rotate(node)
+
+    if balance < -1 and key > node.right.key:
+        return left_rotate(node)
+
+    if balance > 1 and key > node.left.key:
+        node.left = left_rotate(node.left)
+        return right_rotate(node)
+
+    if balance < -1 and key < node.right.key:
+        node.right = right_rotate(node.right)
+        return left_rotate(node)
+
+    return node
