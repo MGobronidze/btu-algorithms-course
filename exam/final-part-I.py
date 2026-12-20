@@ -334,3 +334,36 @@ def delete_node(root: "Node", key) -> "Node":
         root.right = delete_node(root.right, succ.data)
 
     return root
+
+# ორობითი ძებნის ხის შემოწმება / ვალიდაცია
+def maxValue(node):
+    if node is None:
+        return float('-inf')
+    return max(node.data, maxValue(node.left), maxValue(node.right))
+
+def minValue(node):
+    if node is None:
+        return float('inf')
+    return min(node.data, minValue(node.left), minValue(node.right))
+
+def isBST(node):
+    if node is None:
+        return True
+    if node.left and maxValue(node.left) >= node.data:
+        return False
+    if node.right and minValue(node.right) <= node.data:
+        return False
+    return isBST(node.left) and isBST(node.right)
+
+
+#  ორობითი ძებნის ხის შემოწმება / ვალიდაცია დიაპაზონის გამოყენებით
+def isBstUtil(node, min_val, max_val):
+    if node is None:
+        return True
+    if node.data < min_val or node.data > max_val:
+        return False
+    return (isBstUtil(node.left, min_val, node.data - 1) and
+            isBstUtil(node.right, node.data + 1, max_val))
+
+def isBST(root):
+    return isBstUtil(root, float('-inf'), float('inf'))
