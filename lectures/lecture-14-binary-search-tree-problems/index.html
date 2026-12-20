@@ -394,7 +394,7 @@ footer p{font-size:13px; margin:0;}
       </div>
       <div class="term-card">
         <h4>2 · Search in BST</h4>
-        <p>კლასიკური ორმაგი ძებნის იდეის გამოყენება ხის სტრუქტურაზე.</p>
+        <p>კლასიკური ორობითი ძებნის იდეის გამოყენება ხის სტრუქტურაზე.</p>
       </div>
       <div class="term-card">
         <h4>3 · Insert into BST</h4>
@@ -402,7 +402,7 @@ footer p{font-size:13px; margin:0;}
       </div>
       <div class="term-card">
         <h4>4 · Sorted Array → BST</h4>
-        <p>დალაგებული მასივიდან დაბალანსებული BST-ის აგება „გათიშე და იბატონე" პრინციპით.</p>
+        <p>დალაგებული მასივიდან დაბალანსებული BST-ის აგება რეკურსიული პრინციპით.</p>
       </div>
     </div>
 
@@ -419,10 +419,10 @@ footer p{font-size:13px; margin:0;}
   <div class="wrap">
     <div class="eyebrow">ამოცანა 1 / 4</div>
     <h2 class="h-title">Validate Binary Search Tree</h2>
-    <p class="lede">მოცემულია ორობითი ხის ფესვი — შევამოწმოთ, აკმაყოფილებს თუ არა ის BST-ის თვისებას. განვიხილავთ სამ მიდგომას, ერთმანეთისგან სულ სხვადასხვა სირთულით.</p>
+    <p class="lede">მოცემულია ორობითი ხის ფესვი — შევამოწმოთ, აკმაყოფილებს თუ არა ის BST-ის თვისებას. განვიხილავთ სამ განსხვავებული სირთულის მიდგომას.</p>
 
     <h3 class="h-sub">მაგალითები</h3>
-    <p>სამივე მაგალითი აღებულია ორიგინალი მასალიდან და გადამოწმებულია სამივე ალგორითმის საშუალებით — შედეგები ემთხვევა.</p>
+
 
     <div class="tree-svg-wrap" id="examplesTree" style="padding:20px 10px;">
       <svg viewBox="0 0 720 190" width="100%" height="190">
@@ -464,8 +464,8 @@ footer p{font-size:13px; margin:0;}
       </svg>
     </div>
 
-    <h3 class="h-sub">მიდგომა A — გამარტივებული, მაგრამ ნელი: მარცხენა/მარჯვენა ექსტრემუმები</h3>
-    <p>თითოეულ კვანძში ვამოწმებთ: მარცხენა ქვეხის მაქსიმუმი &lt; კვანძი &lt; მარჯვენა ქვეხის მინიმუმი. მარტივია გასაგებად, მაგრამ თითოეულ კვანძში მთელ ქვეხეს ვიმოწმებთ თავიდან — ეს ხდება ზედმეტი სამუშაო.</p>
+    <h3 class="h-sub">პირველი მიდგომა </h3>
+    <p>თითოეულ კვანძში ვამოწმებთ: მარცხენა ქვეხის მაქსიმუმი &lt; კვანძი &lt; მარჯვენა ქვეხის მინიმუმი. მარტივია გასაგებად, მაგრამ თითოეულ კვანძში მთელ ქვეხეს ვამოწმებთ თავიდან, რაც ზედმეტი სამუშაო.</p>
 
     <div class="code-window">
       <div class="code-titlebar"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-filename">validate_bst_naive.py</div></div>
@@ -494,12 +494,12 @@ def isBST(node):
     <div class="callout warn">
       <span class="icon">⚠️</span>
       <div class="body"><span class="label">ხაფანგი — ეფექტურობა</span>
-      ეს მიდგომა თითოეული კვანძისთვის ხელახლა გადის მთელ ქვეხეს <code class="inline">maxValue</code>/<code class="inline">minValue</code>-ით. სკელეტისებურ (degenerate, ერთი „ღეროთი") ხეზე ეს ნიშნავს, რომ საერთო სირთულე <span class="num">O(n²)</span>-მდე იზრდება — 1000-კვანძიან ჯაჭვზე ეს ≈500,000 შედარებაა, მაშინ როცა B და C მიდგომები იგივეს <span class="num">O(n)</span>-ში ხსნიან.
+      ეს მიდგომა თითოეული კვანძისთვის ხელახლა გადის მთელ ქვეხეს <code class="inline">maxValue</code>/<code class="inline">minValue</code>-ით. სკელეტისებურ (degenerate, ერთი „ღეროთი") ხეზე ეს ნიშნავს, რომ საერთო სირთულე <span class="num">O(n²)</span>-მდე იზრდება — 1000-კვანძიან ჯაჭვზე ეს ≈500,000 შედარებაა, მაშინ როცა მეორე და მესამე მიდგომები იგივეს <span class="num">O(n)</span>-ში ხსნიან.
       </div>
     </div>
 
-    <h3 class="h-sub">მიდგომა B — მინ/მაქს დიაპაზონის გადაცემა (რეკომენდებული, O(n))</h3>
-    <p>იდეა: თითოეულ კვანძს რეკურსიის დროს „ვუთხრათ" რა დიაპაზონშია ნებადართული მისი მნიშვნელობა. ფესვისთვის დიაპაზონია <code class="inline">(-∞, +∞)</code>. მარცხენა შვილისთვის ზედა ზღვარი ვიწროვდება მშობლის მნიშვნელობამდე, მარჯვენა შვილისთვის — ქვედა ზღვარი მკაცრდება.</p>
+    <h3 class="h-sub">მეორე მიდგომა  — მინ/მაქს დიაპაზონის გადაცემა (რეკომენდებული, O(n))</h3>
+    <p>იდეა: თითოეულ კვანძს რეკურსიის დროს „ვუთხრათ" რა დიაპაზონშია ნებადართული მისი მნიშვნელობა. ფესვისთვის დიაპაზონია <code class="inline">(-∞, +∞)</code>. მარცხენა შვილისთვის ზედა ზღვარი მცირდება მშობლის მნიშვნელობამდე, მარჯვენა შვილისთვის — ქვედა ზღვარი იზრდება.</p>
 
     <div class="code-window">
       <div class="code-titlebar"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-filename">validate_bst_range.py</div></div>
@@ -527,7 +527,7 @@ def isBST(root):
       <div class="step-card"><div class="step-num">5</div><p>False ვრცელდება მთელ საკლების ჯაჭვში ზემოთ — საბოლოო შედეგი <span style="color:#C97B84">False</span>.</p></div>
     </div>
 
-    <h3 class="h-sub">მიდგომა C — Inorder ტრავერსალი + წინა მნიშვნელობა</h3>
+    <h3 class="h-sub"> მესამე მიდგომა — Inorder ტრავერსალი + წინა მნიშვნელობა</h3>
     <p>ეყრდნობა ლექცია 11-ის ცოდნას: BST-ის <b>inorder</b> ტრავერსალი (მარცხენა → ფესვი → მარჯვენა) ყოველთვის ზრდადი მიმდევრობაა. საკმარისია გავიაროთ inorder-ით და შევამოწმოთ, რომ ყოველი შემდეგი მნიშვნელობა წინაზე მკაცრად მეტია — მასივის შენახვა საერთოდაც არაა საჭირო.</p>
 
     <div class="code-window">
@@ -553,15 +553,15 @@ def isBST(root):
     <div class="callout insight">
       <span class="icon">💡</span>
       <div class="body"><span class="label">Clean Code შენიშვნა</span>
-      <code class="inline">prev = [None]</code> — ერთელემენტიანი სია — არის გავრცელებული Python-ული ხრიკი "mutable closure"-ის იმიტაციისთვის, რადგან <code class="inline">int</code>/<code class="inline">None</code> უცვლელია (immutable) და რეკურსიულ გამოძახებებში პირდაპირ ვერ შეიცვლება. უფრო თანამედროვე ალტერნატივაა კლასის ატრიბუტი ან <code class="inline">nonlocal</code> საკეტური ცვლადი შიდა ფუნქციაში.</div>
+      <code class="inline">prev = [None]</code> — ერთელემენტიანი სია — არის გავრცელებული Python-ური ხრიკი "mutable closure"-ის იმიტაციისთვის, რადგან <code class="inline">int</code>/<code class="inline">None</code> უცვლელია (immutable) და რეკურსიულ გამოძახებებში პირდაპირ ვერ შეიცვლება. უფრო თანამედროვე ალტერნატივაა კლასის ატრიბუტი ან <code class="inline">nonlocal</code> საკეტური ცვლადი შიდა ფუნქციაში.</div>
     </div>
 
     <div class="table-scroll">
     <table class="bigo-table">
       <tr><th>მიდგომა</th><th>დროის სირთულე</th><th>დამხმარე მეხსიერება</th><th>კომენტარი</th></tr>
-      <tr><td>A — მარცხენა/მარჯვენა ექსტრემუმები</td><td class="num">O(n²)</td><td class="num">O(h)</td><td>მარტივი გასაგებად, არაეფექტური</td></tr>
-      <tr><td>B — მინ/მაქს დიაპაზონი</td><td class="num">O(n)</td><td class="num">O(h)</td><td>რეკომენდებული — თითო კვანძი ერთხელ</td></tr>
-      <tr><td>C — Inorder + წინა მნიშვნელობა</td><td class="num">O(n)</td><td class="num">O(h)</td><td>ეყრდნობა ლექცია 11-ის ტრავერსალებს</td></tr>
+      <tr><td>პირველი მიდგომა — მარცხენა/მარჯვენა ექსტრემუმები</td><td class="num">O(n²)</td><td class="num">O(h)</td><td>მარტივი გასაგებად, არაეფექტური</td></tr>
+      <tr><td>მეორე მიდგომა — მინ/მაქს დიაპაზონი</td><td class="num">O(n)</td><td class="num">O(h)</td><td>რეკომენდებული — თითო კვანძი ერთხელ</td></tr>
+      <tr><td>მესამე მიდგომა — Inorder + წინა მნიშვნელობა</td><td class="num">O(n)</td><td class="num">O(h)</td><td>ეყრდნობა ლექცია 11-ის ტრავერსალებს</td></tr>
     </table>
     </div>
     <p style="font-size:13px; color:var(--muted);">სადაც <b>n</b> — კვანძების რაოდენობა, <b>h</b> — ხის სიმაღლე (რეკურსიის სტეკი).</p>
@@ -573,7 +573,7 @@ def isBST(root):
   <div class="wrap">
     <div class="eyebrow">ამოცანა 2 / 4</div>
     <h2 class="h-title">Search in a Binary Search Tree</h2>
-    <p class="lede">ვეძებთ კონკრეტულ მნიშვნელობას BST-ში. BST-ის თვისების წყალობით, ეს არსებითად იგივე იდეაა, რაც <b>ორმაგი ძებნა (Binary Search)</b> დალაგებულ მასივზე (ლექცია 2–3) — უბრალოდ მასივის შუა ელემენტის მაგივრად ვირჩევთ ხის კვანძს.</p>
+    <p class="lede">ვეძებთ კონკრეტულ მნიშვნელობას BST-ში. BST-ის თვისების წყალობით, ეს არსებითად იგივე იდეაა, რაც <b>ორობითი ძებნა (Binary Search)</b> დალაგებულ მასივზე (ლექცია 2–3) — უბრალოდ მასივის შუა ელემენტის მაგივრად ვირჩევთ ხის კვანძს.</p>
 
     <div class="callout insight">
       <span class="icon">🔗</span>
@@ -594,11 +594,6 @@ def isBST(root):
     return search(root.left, key)</code></pre>
     </div>
 
-    <div class="callout fix">
-      <span class="icon">🔍</span>
-      <div class="body"><span class="label">შესწორება — ატრიბუტების შეუსაბამობა</span>
-      ორიგინალ მასალაში <b>Validate BST</b>-ის სამივე ფუნქცია იყენებს <code class="inline">node.data</code>-ს, ხოლო <b>Search</b> და (ქვემოთ) <b>Insert</b> — <code class="inline">node.key</code>-ს. ეს არ არის უბრალო სტილისტური სხვაობა: თუ ამ ფუნქციებს ერთსა და იმავე <code class="inline">Node</code> კლასზე პირდაპირ გამოვიყენებთ, მივიღებთ <code class="inline">AttributeError</code>-ს (გადამოწმებულია ქვემოთ). დღევანდელ სავარჯიშოებში ერთიანად ვიყენებთ <code class="inline">.val</code>-ს — LeetCode-ის კონვენციის მიხედვით — რათა ოთხივე ალგორითმი ერთ ხეზე იმუშაოს პრობლემების გარეშე.</div>
-    </div>
 
     <div class="code-window">
       <div class="code-titlebar"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-filename">>>> python3 (დემონსტრაცია)</div></div>
@@ -660,9 +655,6 @@ AttributeError: 'NodeKey' object has no attribute 'data'</code></pre>
       ყურადღება მიაქციეთ: <code class="inline">search()</code> დაწერილია რეკურსიულად, ხოლო <code class="inline">insert()</code> — იტერაციულად. ორივე ვალიდურია (იტერაციულს <span class="num">O(1)</span> დამატებითი მეხსიერება სჭირდება <span class="num">O(h)</span>-ის ნაცვლად), მაგრამ ეს აჩვენებს — BST-ის ოპერაციები ბუნებრივად შეიძლება დაიწეროს ორივე სტილში; საბოლოო არჩევანი დამოკიდებულია იმაზე, მნიშვნელოვანია თუ არა სტეკის სივრცის დაზოგვა.</div>
     </div>
 
-    <h3 class="h-sub">ვალიდაცია, რომელსაც ხშირად ავიწყდებათ</h3>
-    <p>თუ გასაღები უკვე არსებობს ხეში — თუნდაც შუა დონეზე, არა მხოლოდ ფოთოლთან — <code class="inline">insert()</code> ვერცერთ ცვლილებას არ შეიტანს და ხის იგივე ხე დაბრუნდება. გადავამოწმეთ ეს ორივე შემთხვევისთვის (ფოთოლი და შუალედური კვანძი) — ორივეჯერ ხე უცვლელი რჩება.</p>
-
     <h3 class="h-sub">სირთულე</h3>
     <div class="table-scroll">
     <table class="bigo-table">
@@ -679,13 +671,8 @@ AttributeError: 'NodeKey' object has no attribute 'data'</code></pre>
   <div class="wrap">
     <div class="eyebrow">ამოცანა 4 / 4</div>
     <h2 class="h-title">Convert Sorted Array to Binary Search Tree</h2>
-    <p class="lede">გვაქვს დალაგებული მასივი — უნდა ავაგოთ <b>დაბალანსებული</b> BST. იდეა „გათიშე და იბატონეა" (ისევე, როგორც Merge Sort-სა და Quick Sort-ში, ლექცია 4–5): ვირჩევთ შუა ელემენტს ფესვად, შემდეგ იგივეს ვიმეორებთ რეკურსიულად ორივე ნახევარზე.</p>
+    <p class="lede">გვაქვს დალაგებული მასივი — უნდა ავაგოთ <b>დაბალანსებული</b> BST. რეკურსიული იდეაა (ისევე, როგორც Merge Sort-სა და Quick Sort-ში, ლექცია 4–5): ვირჩევთ შუა ელემენტს ფესვად, შემდეგ იგივეს ვიმეორებთ რეკურსიულად ორივე ნახევარზე.</p>
 
-    <div class="callout insight">
-      <span class="icon">🔗</span>
-      <div class="body"><span class="label">კავშირი ლექცია 4–5-თან</span>
-      ეს ალგორითმი Merge Sort-ის „სარკისებური" ვერსიაა: Merge Sort მასივს ყოფს, ალაგებს ნაწილებს და მერე აერთიანებს; აქ კი უკვე დალაგებულ მასივს ვყოფთ და თითო ნაწილს პირდაპირ ვაქცევთ ხის კვანძად — შერწყმის ნაბიჯი საერთოდ არ გვჭირდება, რადგან მასივი უკვე დალაგებულია.</div>
-    </div>
 
     <div class="code-window">
       <div class="code-titlebar"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-filename">sorted_array_to_bst.py</div></div>
@@ -906,6 +893,7 @@ False</code></pre>
   ბიზნესისა და ტექნოლოგიების უნივერსიტეტი (BTU)</p>
 </footer>
 
+<script src="bst-viz.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
 <script>
